@@ -1,0 +1,456 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_group_consolidation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 18:42+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk_UA\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Account %s is reserved for consolidation in %s."
+msgstr "Рахунок %s зарезервовано для консолідації в компанії %s."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Account category"
+msgstr "Категорія рахунку"
+
+#. module: account_group_consolidation
+#: model:ir.model.constraint,message:account_group_consolidation.constraint_account_consolidation_group_unique_elimination_company
+msgid "An elimination company can only be used by one consolidation group."
+msgstr "Компанію для елімінування можна призначити лише одній групі консолідації."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Balance sheet at month end"
+msgstr "Баланс на кінець місяця"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Cash in transit"
+msgstr "Грошові кошти в дорозі"
+
+#. module: account_group_consolidation
+#: model_terms:ir.ui.view,arch_db:account_group_consolidation.consolidation_wizard_view
+msgid "Close"
+msgstr "Закрити"
+
+#. module: account_group_consolidation
+#: model_terms:ir.ui.view,arch_db:account_group_consolidation.consolidation_wizard_view
+msgid "Close and show statements"
+msgstr "Закрити період і показати звіти"
+
+#. module: account_group_consolidation
+#: model:res.company,pay_later_label:account_group_consolidation.company_delta_eliminations
+#: model:res.company,pay_later_label:account_group_consolidation.company_delta_pl
+#: model:res.company,pay_later_label:account_group_consolidation.company_delta_ua
+#: model:res.company,pay_later_label:account_group_consolidation.company_delta_us
+msgid "Confirm"
+msgstr "Підтвердити"
+
+#. module: account_group_consolidation
+#: model_terms:ir.ui.view,arch_db:account_group_consolidation.view_move_form_consolidation
+msgid "Consolidation"
+msgstr "Консолідація"
+
+#. module: account_group_consolidation
+#: model:ir.actions.act_window,name:account_group_consolidation.consolidation_group_action
+msgid "Consolidation Groups"
+msgstr "Групи консолідації"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Consolidation eliminations"
+msgstr "Елімінувальні проведення консолідації"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Consolidation rounding differences"
+msgstr "Різниці від округлення під час консолідації"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__create_uid
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__create_uid
+msgid "Created by"
+msgstr "Створив"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__create_date
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__create_date
+msgid "Created on"
+msgstr "Дата створення"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Cumulative earnings"
+msgstr "Накопичений фінансовий результат"
+
+#. module: account_group_consolidation
+#: model:hr.payroll.structure,name:account_group_consolidation.payroll_structure_delta_pl
+msgid "Delta PL Demo Payroll"
+msgstr "Демонстраційна зарплата Delta PL"
+
+#. module: account_group_consolidation
+#: model:hr.payroll.structure.type,name:account_group_consolidation.payroll_type_delta_pl
+msgid "Delta PL Monthly Demo"
+msgstr "Демонстраційна місячна зарплата Delta PL"
+
+#. module: account_group_consolidation
+#: model:hr.payroll.structure,name:account_group_consolidation.payroll_structure_delta_ua
+msgid "Delta UA Demo Payroll"
+msgstr "Демонстраційна зарплата Delta UA"
+
+#. module: account_group_consolidation
+#: model:hr.payroll.structure.type,name:account_group_consolidation.payroll_type_delta_ua
+msgid "Delta UA Monthly Demo"
+msgstr "Демонстраційна місячна зарплата Delta UA"
+
+#. module: account_group_consolidation
+#: model:hr.payroll.structure,name:account_group_consolidation.payroll_structure_delta_us
+msgid "Delta US Demo Payroll"
+msgstr "Демонстраційна зарплата Delta US"
+
+#. module: account_group_consolidation
+#: model:hr.payroll.structure.type,name:account_group_consolidation.payroll_type_delta_us
+msgid "Delta US Monthly Demo"
+msgstr "Демонстраційна місячна зарплата Delta US"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__display_name
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__display_name
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__display_name
+msgid "Display Name"
+msgstr "Назва для відображення"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_group_id
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_group_id
+msgid "Elimination group"
+msgstr "Група елімінування"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__journal_id
+msgid "Elimination journal"
+msgstr "Журнал елімінування"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Elimination: %s"
+msgstr "Елімінування: %s"
+
+#. module: account_group_consolidation
+#: model:product.template,name:account_group_consolidation.product_delta_engineering_product_template
+msgid "Engineering services"
+msgstr "Інженерні послуги"
+
+#. module: account_group_consolidation
+#: model:ir.model,name:account_group_consolidation.model_account_consolidation_group
+msgid "Financial Consolidation Group"
+msgstr "Група фінансової консолідації"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__report_html
+msgid "Financial statements"
+msgstr "Фінансова звітність"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__group_id
+msgid "Group"
+msgstr "Група"
+
+#. module: account_group_consolidation
+#: model:ir.ui.menu,name:account_group_consolidation.consolidation_menu
+msgid "Group Consolidation"
+msgstr "Консолідація групи"
+
+#. module: account_group_consolidation
+#: model:ir.module.module,shortdesc:base.module_account_group_consolidation
+msgid "Group Financial Consolidation"
+msgstr "Фінансова консолідація групи"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Group eliminations – %s"
+msgstr "Елімінування в групі – %s"
+
+#. module: account_group_consolidation
+#: model:ir.ui.menu,name:account_group_consolidation.consolidation_groups_menu
+msgid "Groups"
+msgstr "Групи"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__id
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__id
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__id
+msgid "ID"
+msgstr "Ідентифікатор"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_reference
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_reference
+msgid "Intercompany reference"
+msgstr "Номер внутрішньогрупової операції"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_kind
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_kind
+msgid "Intercompany treatment"
+msgstr "Облік внутрішньогрупової операції"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__document
+msgid "Invoice or credit note"
+msgstr "Рахунок або кредит-нота"
+
+#. module: account_group_consolidation
+#: model:ir.model,name:account_group_consolidation.model_account_move
+msgid "Journal Entry"
+msgstr "Бухгалтерське проведення"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__write_uid
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Останнє оновлення виконав"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__write_date
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__write_date
+msgid "Last Updated on"
+msgstr "Дата останнього оновлення"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__loan
+msgid "Loan"
+msgstr "Позика"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__month
+msgid "Month"
+msgstr "Місяць"
+
+#. module: account_group_consolidation
+#: model:ir.actions.act_window,name:account_group_consolidation.consolidation_wizard_action
+#: model:ir.ui.menu,name:account_group_consolidation.consolidation_wizard_menu
+msgid "Monthly Consolidation"
+msgstr "Місячна консолідація"
+
+#. module: account_group_consolidation
+#: model:ir.model,name:account_group_consolidation.model_account_consolidation_wizard
+msgid "Monthly Financial Consolidation"
+msgstr "Місячна фінансова консолідація"
+
+#. module: account_group_consolidation
+#: model:ir.module.module,summary:base.module_account_group_consolidation
+msgid "Monthly USD consolidation with auditable intercompany eliminations"
+msgstr "Місячна консолідація в доларах США з можливістю аудиту внутрішньогрупових елімінувань"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Monthly consolidation – %s"
+msgstr "Місячна консолідація – %s"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__name
+msgid "Name"
+msgstr "Назва"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Net result"
+msgstr "Чистий фінансовий результат"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid ""
+"Odoo could not post the elimination on %s. Check the accounting lock dates."
+msgstr "Odoo не вдалося провести елімінування за %s. Перевірте дати блокування облікових періодів."
+
+#. module: account_group_consolidation
+#: model_terms:ir.ui.view,arch_db:account_group_consolidation.consolidation_wizard_view
+msgid "Open elimination entries"
+msgstr "Відкрити елімінувальні проведення"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__member_company_ids
+msgid "Operating companies"
+msgstr "Операційні компанії"
+
+#. module: account_group_consolidation
+#: model:res.company,pay_now_label:account_group_consolidation.company_delta_eliminations
+#: model:res.company,pay_now_label:account_group_consolidation.company_delta_pl
+#: model:res.company,pay_now_label:account_group_consolidation.company_delta_ua
+#: model:res.company,pay_now_label:account_group_consolidation.company_delta_us
+msgid "Pay now"
+msgstr "Сплатити зараз"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__payment
+msgid "Payment in transit"
+msgstr "Платіж у дорозі"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,help:account_group_consolidation.field_account_consolidation_wizard__month
+msgid "Pick any date in the reporting month."
+msgstr "Виберіть будь-яку дату звітного місяця."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Post or restore elimination entry %s before running the close."
+msgstr "Перш ніж закрити період, проведіть або відновіть елімінувальне проведення %s."
+
+#. module: account_group_consolidation
+#: model:product.template,name:account_group_consolidation.product_delta_design_product_template
+msgid "Product design services"
+msgstr "Послуги з проєктування продуктів"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Profit and loss for the month"
+msgstr "Звіт про фінансові результати за місяць"
+
+#. module: account_group_consolidation
+#: model:hr.salary.rule,name:account_group_consolidation.basic_delta_pl
+#: model:hr.salary.rule,name:account_group_consolidation.basic_delta_ua
+#: model:hr.salary.rule,name:account_group_consolidation.basic_delta_us
+msgid "Salary expense"
+msgstr "Витрати на оплату праці"
+
+#. module: account_group_consolidation
+#: model:hr.salary.rule,name:account_group_consolidation.net_delta_pl
+#: model:hr.salary.rule,name:account_group_consolidation.net_delta_ua
+#: model:hr.salary.rule,name:account_group_consolidation.net_delta_us
+msgid "Salary payable"
+msgstr "Заборгованість з оплати праці"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Select another operating company as the partner on %s."
+msgstr "Виберіть іншу операційну компанію як контрагента в документі %s."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Select at least two operating companies."
+msgstr "Виберіть щонайменше дві операційні компанії."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Set a %s exchange rate on or before %s for %s."
+msgstr "Установіть курс валюти %s на %s або на більш ранню дату для компанії %s."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Set the intercompany treatment and reference on: %s"
+msgstr "Укажіть спосіб обліку та номер внутрішньогрупової операції в документах: %s"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_source_move_ids
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_source_move_ids
+msgid "Source entries"
+msgstr "Вихідні проведення"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Tagged invoices with tax are outside the supported scope: %s."
+msgstr "Консолідація не підтримує позначені рахунки з податком: %s."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "The company scope is fixed after the first elimination is posted."
+msgstr "Після проведення першого елімінування склад групи фіксується."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "The elimination company must be separate from the operating companies."
+msgstr "Компанія для елімінування має бути окремою від операційних компаній."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "The elimination company must use USD."
+msgstr "Валютою компанії для елімінування має бути долар США."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "The intercompany treatment does not match the entry type on %s."
+msgstr "Спосіб обліку внутрішньогрупової операції не відповідає типу проведення %s."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Total assets"
+msgstr "Усього активів"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Total liabilities and equity"
+msgstr "Усього зобов’язань і власного капіталу"
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__elimination_company_id
+msgid "USD elimination company"
+msgstr "Компанія для елімінування в USD"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Unsupported account type on intercompany document %s."
+msgstr "Непідтримуваний тип рахунку у внутрішньогруповому документі %s."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Use cash and a receivable or payable on tagged payment %s."
+msgstr "У позначеному платежі %s використовуйте рахунок грошових коштів і рахунок дебіторської або кредиторської заборгованості."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Use cash, a loan asset or a loan liability on %s."
+msgstr "У проведенні %s використовуйте рахунок грошових коштів, активу за позикою або зобов’язання за позикою."
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,help:account_group_consolidation.field_account_bank_statement_line__consolidation_reference
+#: model:ir.model.fields,help:account_group_consolidation.field_account_move__consolidation_reference
+msgid ""
+"Use the same reference on both companies' documents for this operation."
+msgstr "Використовуйте той самий номер операції в документах обох компаній."
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "You need access to all the companies in this consolidation group."
+msgstr "Вам потрібен доступ до всіх компаній цієї групи консолідації."

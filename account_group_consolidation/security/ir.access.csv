@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_consolidation_group_manager,consolidation.group.manager,account.consolidation.group,account.group_account_manager,crud,
+consolidation_group_company_rule,Consolidation group enabled company,account.consolidation.group,,crud,"[('elimination_company_id', 'in', company_ids)]"
+access_consolidation_wizard_manager,consolidation.wizard.manager,account.consolidation.wizard,account.group_account_manager,crud,
+consolidation_wizard_user_rule,Consolidation wizard owner,account.consolidation.wizard,,crud,"[('create_uid', '=', user.id)]"

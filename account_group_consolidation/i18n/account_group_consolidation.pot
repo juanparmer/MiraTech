@@ -1,0 +1,453 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_group_consolidation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 18:42+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Account %s is reserved for consolidation in %s."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Account category"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.constraint,message:account_group_consolidation.constraint_account_consolidation_group_unique_elimination_company
+msgid "An elimination company can only be used by one consolidation group."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Balance sheet at month end"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Cash in transit"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model_terms:ir.ui.view,arch_db:account_group_consolidation.consolidation_wizard_view
+msgid "Close"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model_terms:ir.ui.view,arch_db:account_group_consolidation.consolidation_wizard_view
+msgid "Close and show statements"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:res.company,pay_later_label:account_group_consolidation.company_delta_eliminations
+#: model:res.company,pay_later_label:account_group_consolidation.company_delta_pl
+#: model:res.company,pay_later_label:account_group_consolidation.company_delta_ua
+#: model:res.company,pay_later_label:account_group_consolidation.company_delta_us
+msgid "Confirm"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model_terms:ir.ui.view,arch_db:account_group_consolidation.view_move_form_consolidation
+msgid "Consolidation"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.actions.act_window,name:account_group_consolidation.consolidation_group_action
+msgid "Consolidation Groups"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Consolidation eliminations"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Consolidation rounding differences"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__create_uid
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__create_date
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Cumulative earnings"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:hr.payroll.structure,name:account_group_consolidation.payroll_structure_delta_pl
+msgid "Delta PL Demo Payroll"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:hr.payroll.structure.type,name:account_group_consolidation.payroll_type_delta_pl
+msgid "Delta PL Monthly Demo"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:hr.payroll.structure,name:account_group_consolidation.payroll_structure_delta_ua
+msgid "Delta UA Demo Payroll"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:hr.payroll.structure.type,name:account_group_consolidation.payroll_type_delta_ua
+msgid "Delta UA Monthly Demo"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:hr.payroll.structure,name:account_group_consolidation.payroll_structure_delta_us
+msgid "Delta US Demo Payroll"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:hr.payroll.structure.type,name:account_group_consolidation.payroll_type_delta_us
+msgid "Delta US Monthly Demo"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__display_name
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__display_name
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_group_id
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_group_id
+msgid "Elimination group"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__journal_id
+msgid "Elimination journal"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Elimination: %s"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:product.template,name:account_group_consolidation.product_delta_engineering_product_template
+msgid "Engineering services"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model,name:account_group_consolidation.model_account_consolidation_group
+msgid "Financial Consolidation Group"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__report_html
+msgid "Financial statements"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__group_id
+msgid "Group"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.ui.menu,name:account_group_consolidation.consolidation_menu
+msgid "Group Consolidation"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.module.module,shortdesc:base.module_account_group_consolidation
+msgid "Group Financial Consolidation"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Group eliminations – %s"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.ui.menu,name:account_group_consolidation.consolidation_groups_menu
+msgid "Groups"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__id
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__id
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__id
+msgid "ID"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_reference
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_reference
+msgid "Intercompany reference"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_kind
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_kind
+msgid "Intercompany treatment"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__document
+msgid "Invoice or credit note"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model,name:account_group_consolidation.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__write_uid
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__write_date
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__loan
+msgid "Loan"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__month
+msgid "Month"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.actions.act_window,name:account_group_consolidation.consolidation_wizard_action
+#: model:ir.ui.menu,name:account_group_consolidation.consolidation_wizard_menu
+msgid "Monthly Consolidation"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model,name:account_group_consolidation.model_account_consolidation_wizard
+msgid "Monthly Financial Consolidation"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.module.module,summary:base.module_account_group_consolidation
+msgid "Monthly USD consolidation with auditable intercompany eliminations"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Monthly consolidation – %s"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__name
+msgid "Name"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Net result"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid ""
+"Odoo could not post the elimination on %s. Check the accounting lock dates."
+msgstr ""
+
+#. module: account_group_consolidation
+#: model_terms:ir.ui.view,arch_db:account_group_consolidation.consolidation_wizard_view
+msgid "Open elimination entries"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__member_company_ids
+msgid "Operating companies"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:res.company,pay_now_label:account_group_consolidation.company_delta_eliminations
+#: model:res.company,pay_now_label:account_group_consolidation.company_delta_pl
+#: model:res.company,pay_now_label:account_group_consolidation.company_delta_ua
+#: model:res.company,pay_now_label:account_group_consolidation.company_delta_us
+msgid "Pay now"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__payment
+msgid "Payment in transit"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,help:account_group_consolidation.field_account_consolidation_wizard__month
+msgid "Pick any date in the reporting month."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Post or restore elimination entry %s before running the close."
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:product.template,name:account_group_consolidation.product_delta_design_product_template
+msgid "Product design services"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Profit and loss for the month"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:hr.salary.rule,name:account_group_consolidation.basic_delta_pl
+#: model:hr.salary.rule,name:account_group_consolidation.basic_delta_ua
+#: model:hr.salary.rule,name:account_group_consolidation.basic_delta_us
+msgid "Salary expense"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:hr.salary.rule,name:account_group_consolidation.net_delta_pl
+#: model:hr.salary.rule,name:account_group_consolidation.net_delta_ua
+#: model:hr.salary.rule,name:account_group_consolidation.net_delta_us
+msgid "Salary payable"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Select another operating company as the partner on %s."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Select at least two operating companies."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Set a %s exchange rate on or before %s for %s."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Set the intercompany treatment and reference on: %s"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_source_move_ids
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_source_move_ids
+msgid "Source entries"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Tagged invoices with tax are outside the supported scope: %s."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "The company scope is fixed after the first elimination is posted."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "The elimination company must be separate from the operating companies."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "The elimination company must use USD."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "The intercompany treatment does not match the entry type on %s."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Total assets"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/wizard/consolidation_wizard.py:0
+msgid "Total liabilities and equity"
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__elimination_company_id
+msgid "USD elimination company"
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Unsupported account type on intercompany document %s."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Use cash and a receivable or payable on tagged payment %s."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "Use cash, a loan asset or a loan liability on %s."
+msgstr ""
+
+#. module: account_group_consolidation
+#: model:ir.model.fields,help:account_group_consolidation.field_account_bank_statement_line__consolidation_reference
+#: model:ir.model.fields,help:account_group_consolidation.field_account_move__consolidation_reference
+msgid ""
+"Use the same reference on both companies' documents for this operation."
+msgstr ""
+
+#. module: account_group_consolidation
+#. odoo-python
+#: code:addons/account_group_consolidation/models/consolidation_group.py:0
+msgid "You need access to all the companies in this consolidation group."
+msgstr ""

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record forcecreate="0" id="partner_pl_warsaw" model="res.partner">
+        <field name="name">Wisla Design Studio (demo)</field>
+        <field name="is_company" eval="True" />
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="country_id" ref="base.pl" />
+        <field name="city">Warsaw</field>
+        <field name="zip">00-001</field>
+    </record>
+    <record forcecreate="0" id="partner_pl_krakow" model="res.partner">
+        <field name="name">Krakow Digital Workshop (demo)</field>
+        <field name="is_company" eval="True" />
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="country_id" ref="base.pl" />
+        <field name="city">Krakow</field>
+        <field name="zip">30-001</field>
+    </record>
+    <record forcecreate="0" id="partner_pl_wroclaw" model="res.partner">
+        <field name="name">Odra Product Lab (demo)</field>
+        <field name="is_company" eval="True" />
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="country_id" ref="base.pl" />
+        <field name="city">Wroclaw</field>
+        <field name="zip">50-001</field>
+    </record>
+
+    <record forcecreate="0" id="invoice_pl_warsaw_march" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_pl_warsaw" />
+        <field name="invoice_date">2026-03-18</field>
+        <field name="date">2026-03-18</field>
+        <field name="currency_id" ref="base.PLN" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'Design services',
+            'account_id': ref('account.%s_chart70000300' % ref('company_delta_pl')),
+            'price_unit': 4000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+    <record forcecreate="0" id="invoice_pl_krakow_march" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_pl_krakow" />
+        <field name="invoice_date">2026-03-20</field>
+        <field name="date">2026-03-20</field>
+        <field name="currency_id" ref="base.PLN" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'Design services',
+            'account_id': ref('account.%s_chart70000300' % ref('company_delta_pl')),
+            'price_unit': 6000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+    <record forcecreate="0" id="invoice_pl_wroclaw_march" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_pl_wroclaw" />
+        <field name="invoice_date">2026-03-24</field>
+        <field name="date">2026-03-24</field>
+        <field name="currency_id" ref="base.PLN" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'Design services',
+            'account_id': ref('account.%s_chart70000300' % ref('company_delta_pl')),
+            'price_unit': 10000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <function model="account.move" name="action_post"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <value
+            eval="[ref('invoice_pl_warsaw_march'), ref('invoice_pl_krakow_march'), ref('invoice_pl_wroclaw_march')]" />
+    </function>
+</odoo>

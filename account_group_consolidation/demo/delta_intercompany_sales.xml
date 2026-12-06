@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Enable the receiving-company rule after the historical demo invoices are posted. -->
+    <record forcecreate="0" id="company_delta_us" model="res.company">
+        <field name="intercompany_generate_bills_refund" eval="True" />
+        <field name="intercompany_document_state">draft</field>
+        <field name="intercompany_purchase_journal_id"
+            eval="ref('account.%s_purchase' % ref('company_delta_us'))" />
+    </record>
+    <record forcecreate="0" id="company_delta_ua" model="res.company">
+        <field name="intercompany_generate_bills_refund" eval="True" />
+        <field name="intercompany_document_state">draft</field>
+        <field name="intercompany_purchase_journal_id"
+            eval="ref('account.%s_purchase' % ref('company_delta_ua'))" />
+    </record>
+    <record forcecreate="0" id="company_delta_pl" model="res.company">
+        <field name="intercompany_generate_bills_refund" eval="True" />
+        <field name="intercompany_document_state">draft</field>
+        <field name="intercompany_purchase_journal_id"
+            eval="ref('account.%s_purchase' % ref('company_delta_pl'))" />
+    </record>
+
+    <record forcecreate="0" id="partner_us_client_engineering" model="res.partner">
+        <field name="name">Riverbend Systems (demo)</field>
+        <field name="is_company" eval="True" />
+        <field name="company_id" ref="company_delta_us" />
+        <field name="country_id" ref="base.us" />
+        <field name="state_id" ref="base.state_us_30" />
+        <field name="city">Columbus</field>
+        <field name="zip">43215</field>
+    </record>
+    <record forcecreate="0" id="product_delta_engineering" model="product.product"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="name">Engineering services</field>
+        <field name="type">service</field>
+        <field name="company_id" eval="False" />
+        <field name="sale_ok" eval="True" />
+        <field name="purchase_ok" eval="True" />
+        <field name="taxes_id" eval="[Command.clear()]" />
+        <field name="supplier_taxes_id" eval="[Command.clear()]" />
+        <field name="property_account_expense_id"
+            eval="ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us'))" />
+    </record>
+
+    <record forcecreate="0" id="invoice_us_client_engineering_may" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_us_client_engineering" />
+        <field name="invoice_date">2026-05-04</field>
+        <field name="date">2026-05-04</field>
+        <field name="invoice_origin">DELTA-US-UA-MAY</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'Engineering services',
+            'product_id': ref('product_delta_engineering'),
+            'account_id': ref('account.%s_account_account_us_income' % ref('company_delta_us')),
+            'price_unit': 30000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+    <function model="account.move" name="action_post"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <value eval="[ref('invoice_us_client_engineering_may')]" />
+    </function>
+
+    <record forcecreate="0" id="invoice_ua_us_engineering_may" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="invoice_date">2026-05-18</field>
+        <field name="date">2026-05-18</field>
+        <field name="invoice_origin">DELTA-US-UA-MAY</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">DELTA-US-UA-MAY</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'Engineering services',
+            'product_id': ref('product_delta_engineering'),
+            'account_id': ref('account.%s_ua_psbp_703' % ref('company_delta_ua')),
+            'price_unit': 18000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+    <function model="account.move" name="action_post"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <value eval="[ref('invoice_ua_us_engineering_may')]" />
+    </function>
+
+    <record forcecreate="0" id="partner_us_client_design" model="res.partner">
+        <field name="name">Maple Harbor Labs (demo)</field>
+        <field name="is_company" eval="True" />
+        <field name="company_id" ref="company_delta_us" />
+        <field name="country_id" ref="base.us" />
+        <field name="state_id" ref="base.state_us_30" />
+        <field name="city">Cleveland</field>
+        <field name="zip">44114</field>
+    </record>
+    <record forcecreate="0" id="product_delta_design" model="product.product"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="name">Product design services</field>
+        <field name="type">service</field>
+        <field name="company_id" eval="False" />
+        <field name="sale_ok" eval="True" />
+        <field name="purchase_ok" eval="True" />
+        <field name="taxes_id" eval="[Command.clear()]" />
+        <field name="supplier_taxes_id" eval="[Command.clear()]" />
+        <field name="property_account_expense_id"
+            eval="ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us'))" />
+    </record>
+
+    <record forcecreate="0" id="invoice_us_client_design_may" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_us_client_design" />
+        <field name="invoice_date">2026-05-07</field>
+        <field name="date">2026-05-07</field>
+        <field name="invoice_origin">DELTA-US-PL-MAY</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'Product design services',
+            'product_id': ref('product_delta_design'),
+            'account_id': ref('account.%s_account_account_us_income' % ref('company_delta_us')),
+            'price_unit': 24000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+    <function model="account.move" name="action_post"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <value eval="[ref('invoice_us_client_design_may')]" />
+    </function>
+
+    <record forcecreate="0" id="invoice_pl_us_design_may" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="invoice_date">2026-05-21</field>
+        <field name="date">2026-05-21</field>
+        <field name="invoice_origin">DELTA-US-PL-MAY</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">DELTA-US-PL-MAY</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'Product design services',
+            'product_id': ref('product_delta_design'),
+            'account_id': ref('account.%s_chart70000400' % ref('company_delta_pl')),
+            'price_unit': 14000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+    <function model="account.move" name="action_post"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <value eval="[ref('invoice_pl_us_design_may')]" />
+    </function>
+
+    <!-- Validate the drafts generated by Odoo to finish both example projects. -->
+    <function model="account.move" name="action_post"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <value model="account.move"
+            eval="obj().search([
+            ('company_id', '=', ref('company_delta_us')),
+            ('auto_invoice_id', 'in', [ref('invoice_ua_us_engineering_may'), ref('invoice_pl_us_design_may')]),
+            ('state', '=', 'draft'),
+        ]).ids" />
+    </function>
+</odoo>

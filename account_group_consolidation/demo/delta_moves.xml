@@ -1,0 +1,860 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Opening capital and the two sides of the USD loan. -->
+    <record id="move_us_opening_capital" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_general' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="date">2026-01-01</field>
+        <field name="ref">Opening capital</field>
+        <field name="line_ids" model="account.journal"
+            eval="[
+            Command.create({'name': 'Opening capital', 'account_id': obj(ref('account.%s_bank' % ref('company_delta_us'))).default_account_id.id,
+                'partner_id': ref('partner_delta_us'), 'debit': 300000}),
+            Command.create({'name': 'Opening capital', 'account_id': ref('account.%s_account_account_us_capital' % ref('company_delta_us')),
+                'partner_id': ref('partner_delta_us'), 'credit': 300000}),
+        ]" />
+    </record>
+
+    <record id="move_us_loan_ua" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_general' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_ua" />
+        <field name="date">2026-01-15</field>
+        <field name="ref">LOAN-US-UA</field>
+        <field name="consolidation_kind">loan</field>
+        <field name="consolidation_reference">LOAN-US-UA</field>
+        <field name="line_ids" model="account.journal"
+            eval="[
+            Command.create({'name': 'LOAN-US-UA', 'account_id': ref('account.%s_account_account_us_non_current_assets' % ref('company_delta_us')),
+                'partner_id': ref('partner_delta_ua'), 'debit': 200000}),
+            Command.create({'name': 'LOAN-US-UA', 'account_id': obj(ref('account.%s_bank' % ref('company_delta_us'))).default_account_id.id,
+                'partner_id': ref('partner_delta_ua'), 'credit': 200000}),
+        ]" />
+    </record>
+
+    <record id="move_ua_loan_us" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_general' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="date">2026-01-15</field>
+        <field name="ref">LOAN-US-UA</field>
+        <field name="consolidation_kind">loan</field>
+        <field name="consolidation_reference">LOAN-US-UA</field>
+        <field name="line_ids" model="account.journal"
+            eval="[
+            Command.create({'name': 'LOAN-US-UA', 'account_id': obj(ref('account.%s_bank' % ref('company_delta_ua'))).default_account_id.id,
+                'partner_id': ref('partner_delta_us'), 'debit': 8000000}),
+            Command.create({'name': 'LOAN-US-UA', 'account_id': ref('account.%s_ua_psbp_506' % ref('company_delta_ua')),
+                'partner_id': ref('partner_delta_us'), 'credit': 8000000, 'currency_id': ref('base.USD'), 'amount_currency': -200000}),
+        ]" />
+    </record>
+
+    <!-- Monthly intercompany invoices and vendor bills. -->
+    <record id="invoice_ua_us_01" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="invoice_date">2026-01-25</field>
+        <field name="date">2026-01-25</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">UA-US-01</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">UA-US-01</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'UA-US-01',
+            'account_id': ref('account.%s_ua_psbp_703' % ref('company_delta_ua')),
+            'price_unit': 20000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_us_ua_01" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_ua" />
+        <field name="invoice_date">2026-01-25</field>
+        <field name="date">2026-01-25</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">UA-US-01</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">UA-US-01</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'UA-US-01',
+            'account_id': ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us')),
+            'price_unit': 20000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_pl_us_01" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="invoice_date">2026-01-25</field>
+        <field name="date">2026-01-25</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">PL-US-01</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">PL-US-01</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'PL-US-01',
+            'account_id': ref('account.%s_chart70000400' % ref('company_delta_pl')),
+            'price_unit': 12000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_us_pl_01" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_pl" />
+        <field name="invoice_date">2026-01-25</field>
+        <field name="date">2026-01-25</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">PL-US-01</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">PL-US-01</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'PL-US-01',
+            'account_id': ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us')),
+            'price_unit': 12000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_ua_us_02" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="invoice_date">2026-02-25</field>
+        <field name="date">2026-02-25</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">UA-US-02</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">UA-US-02</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'UA-US-02',
+            'account_id': ref('account.%s_ua_psbp_703' % ref('company_delta_ua')),
+            'price_unit': 30000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_us_ua_02" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_ua" />
+        <field name="invoice_date">2026-02-25</field>
+        <field name="date">2026-02-25</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">UA-US-02</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">UA-US-02</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'UA-US-02',
+            'account_id': ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us')),
+            'price_unit': 30000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_pl_us_02" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="invoice_date">2026-02-25</field>
+        <field name="date">2026-02-25</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">PL-US-02</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">PL-US-02</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'PL-US-02',
+            'account_id': ref('account.%s_chart70000400' % ref('company_delta_pl')),
+            'price_unit': 16000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_us_pl_02" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_pl" />
+        <field name="invoice_date">2026-02-25</field>
+        <field name="date">2026-02-25</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">PL-US-02</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">PL-US-02</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'PL-US-02',
+            'account_id': ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us')),
+            'price_unit': 16000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_ua_us_03" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="invoice_date">2026-03-31</field>
+        <field name="date">2026-03-31</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">UA-US-03</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">UA-US-03</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'UA-US-03',
+            'account_id': ref('account.%s_ua_psbp_703' % ref('company_delta_ua')),
+            'price_unit': 50000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_us_ua_03" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_ua" />
+        <field name="invoice_date">2026-03-31</field>
+        <field name="date">2026-04-02</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">UA-US-03</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">UA-US-03</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'UA-US-03',
+            'account_id': ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us')),
+            'price_unit': 50000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_pl_us_03" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="invoice_date">2026-03-25</field>
+        <field name="date">2026-03-25</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">PL-US-03</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">PL-US-03</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'PL-US-03',
+            'account_id': ref('account.%s_chart70000400' % ref('company_delta_pl')),
+            'price_unit': 18000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_us_pl_03" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_pl" />
+        <field name="invoice_date">2026-03-25</field>
+        <field name="date">2026-03-25</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">PL-US-03</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">PL-US-03</field>
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'PL-US-03',
+            'account_id': ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us')),
+            'price_unit': 18000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <!-- Partial credit against the February Polish invoice. -->
+    <record id="credit_pl_us_02" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">out_refund</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="invoice_date">2026-02-27</field>
+        <field name="date">2026-02-27</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">PL-US-02-CREDIT</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">PL-US-02-CREDIT</field>
+        <field name="reversed_entry_id" ref="invoice_pl_us_02" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'PL-US-02-CREDIT',
+            'account_id': ref('account.%s_chart70000400' % ref('company_delta_pl')),
+            'price_unit': 4000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="credit_us_pl_02" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">in_refund</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_pl" />
+        <field name="invoice_date">2026-02-27</field>
+        <field name="date">2026-02-27</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="ref">PL-US-02-CREDIT</field>
+        <field name="consolidation_kind">document</field>
+        <field name="consolidation_reference">PL-US-02-CREDIT</field>
+        <field name="reversed_entry_id" ref="bill_us_pl_02" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'PL-US-02-CREDIT',
+            'account_id': ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us')),
+            'price_unit': 4000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <!-- Payment recorded on either side of the March cutoff. -->
+    <record id="move_us_payment_pl" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_general' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_pl" />
+        <field name="date">2026-03-31</field>
+        <field name="ref">PAY-US-PL</field>
+        <field name="consolidation_kind">payment</field>
+        <field name="consolidation_reference">PAY-US-PL</field>
+        <field name="line_ids" model="account.journal"
+            eval="[
+            Command.create({'name': 'PAY-US-PL', 'account_id': ref('account.%s_account_account_us_payable' % ref('company_delta_us')),
+                'partner_id': ref('partner_delta_pl'), 'debit': 7000, 'date_maturity': '2026-03-31'}),
+            Command.create({'name': 'PAY-US-PL', 'account_id': obj(ref('account.%s_bank' % ref('company_delta_us'))).default_account_id.id,
+                'partner_id': ref('partner_delta_pl'), 'credit': 7000}),
+        ]" />
+    </record>
+
+    <record id="move_pl_payment_us" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_general' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="date">2026-04-01</field>
+        <field name="ref">PAY-US-PL</field>
+        <field name="consolidation_kind">payment</field>
+        <field name="consolidation_reference">PAY-US-PL</field>
+        <field name="line_ids" model="account.journal"
+            eval="[
+            Command.create({'name': 'PAY-US-PL', 'account_id': obj(ref('account.%s_bank' % ref('company_delta_pl'))).default_account_id.id,
+                'partner_id': ref('partner_delta_us'), 'debit': 28000}),
+            Command.create({'name': 'PAY-US-PL', 'account_id': ref('account.%s_chart20000100' % ref('company_delta_pl')),
+                'partner_id': ref('partner_delta_us'), 'credit': 28000, 'date_maturity': '2026-04-01'}),
+        ]" />
+    </record>
+
+    <!-- External operating revenue and costs. -->
+    <record id="invoice_us_external_01" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_external_customer" />
+        <field name="invoice_date">2026-01-12</field>
+        <field name="date">2026-01-12</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_account_account_us_income' % ref('company_delta_us')),
+            'price_unit': 100000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_us_external_01" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_external_supplier" />
+        <field name="invoice_date">2026-01-12</field>
+        <field name="date">2026-01-12</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us')),
+            'price_unit': 10000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_us_external_02" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_external_customer" />
+        <field name="invoice_date">2026-02-12</field>
+        <field name="date">2026-02-12</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_account_account_us_income' % ref('company_delta_us')),
+            'price_unit': 100000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_us_external_02" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_external_supplier" />
+        <field name="invoice_date">2026-02-12</field>
+        <field name="date">2026-02-12</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us')),
+            'price_unit': 10000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_us_external_03" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_external_customer" />
+        <field name="invoice_date">2026-03-12</field>
+        <field name="date">2026-03-12</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_account_account_us_income' % ref('company_delta_us')),
+            'price_unit': 100000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_us_external_03" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_external_supplier" />
+        <field name="invoice_date">2026-03-12</field>
+        <field name="date">2026-03-12</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us')),
+            'price_unit': 10000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_us_external_04" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_external_customer" />
+        <field name="invoice_date">2026-04-12</field>
+        <field name="date">2026-04-12</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_account_account_us_income' % ref('company_delta_us')),
+            'price_unit': 100000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_us_external_04" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_us'))" />
+        <field name="partner_id" ref="partner_delta_external_supplier" />
+        <field name="invoice_date">2026-04-12</field>
+        <field name="date">2026-04-12</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_account_account_us_general_subcontracting' % ref('company_delta_us')),
+            'price_unit': 10000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_ua_external_01" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_external_customer" />
+        <field name="invoice_date">2026-01-12</field>
+        <field name="date">2026-01-12</field>
+        <field name="currency_id" ref="base.UAH" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_ua_psbp_703' % ref('company_delta_ua')),
+            'price_unit': 80000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_ua_external_01" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_external_supplier" />
+        <field name="invoice_date">2026-01-12</field>
+        <field name="date">2026-01-12</field>
+        <field name="currency_id" ref="base.UAH" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_ua_psbp_903' % ref('company_delta_ua')),
+            'price_unit': 40000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_ua_external_02" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_external_customer" />
+        <field name="invoice_date">2026-02-12</field>
+        <field name="date">2026-02-12</field>
+        <field name="currency_id" ref="base.UAH" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_ua_psbp_703' % ref('company_delta_ua')),
+            'price_unit': 80000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_ua_external_02" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_external_supplier" />
+        <field name="invoice_date">2026-02-12</field>
+        <field name="date">2026-02-12</field>
+        <field name="currency_id" ref="base.UAH" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_ua_psbp_903' % ref('company_delta_ua')),
+            'price_unit': 40000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_ua_external_03" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_external_customer" />
+        <field name="invoice_date">2026-03-12</field>
+        <field name="date">2026-03-12</field>
+        <field name="currency_id" ref="base.UAH" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_ua_psbp_703' % ref('company_delta_ua')),
+            'price_unit': 80000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_ua_external_03" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_external_supplier" />
+        <field name="invoice_date">2026-03-12</field>
+        <field name="date">2026-03-12</field>
+        <field name="currency_id" ref="base.UAH" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_ua_psbp_903' % ref('company_delta_ua')),
+            'price_unit': 40000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_ua_external_04" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_external_customer" />
+        <field name="invoice_date">2026-04-12</field>
+        <field name="date">2026-04-12</field>
+        <field name="currency_id" ref="base.UAH" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_ua_psbp_703' % ref('company_delta_ua')),
+            'price_unit': 80000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_ua_external_04" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_ua'))" />
+        <field name="partner_id" ref="partner_delta_external_supplier" />
+        <field name="invoice_date">2026-04-12</field>
+        <field name="date">2026-04-12</field>
+        <field name="currency_id" ref="base.UAH" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_ua_psbp_903' % ref('company_delta_ua')),
+            'price_unit': 40000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_pl_external_01" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_external_customer" />
+        <field name="invoice_date">2026-01-12</field>
+        <field name="date">2026-01-12</field>
+        <field name="currency_id" ref="base.PLN" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_chart70000300' % ref('company_delta_pl')),
+            'price_unit': 40000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_pl_external_01" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_external_supplier" />
+        <field name="invoice_date">2026-01-12</field>
+        <field name="date">2026-01-12</field>
+        <field name="currency_id" ref="base.PLN" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_chart70010300' % ref('company_delta_pl')),
+            'price_unit': 20000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_pl_external_02" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_external_customer" />
+        <field name="invoice_date">2026-02-12</field>
+        <field name="date">2026-02-12</field>
+        <field name="currency_id" ref="base.PLN" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_chart70000300' % ref('company_delta_pl')),
+            'price_unit': 40000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_pl_external_02" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_external_supplier" />
+        <field name="invoice_date">2026-02-12</field>
+        <field name="date">2026-02-12</field>
+        <field name="currency_id" ref="base.PLN" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_chart70010300' % ref('company_delta_pl')),
+            'price_unit': 20000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_pl_external_03" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_external_customer" />
+        <field name="invoice_date">2026-03-12</field>
+        <field name="date">2026-03-12</field>
+        <field name="currency_id" ref="base.PLN" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_chart70000300' % ref('company_delta_pl')),
+            'price_unit': 40000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_pl_external_03" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_external_supplier" />
+        <field name="invoice_date">2026-03-12</field>
+        <field name="date">2026-03-12</field>
+        <field name="currency_id" ref="base.PLN" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_chart70010300' % ref('company_delta_pl')),
+            'price_unit': 20000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="invoice_pl_external_04" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">out_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_sale' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_external_customer" />
+        <field name="invoice_date">2026-04-12</field>
+        <field name="date">2026-04-12</field>
+        <field name="currency_id" ref="base.PLN" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_chart70000300' % ref('company_delta_pl')),
+            'price_unit': 40000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <record id="bill_pl_external_04" model="account.move"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="move_type">in_invoice</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="journal_id" eval="ref('account.%s_purchase' % ref('company_delta_pl'))" />
+        <field name="partner_id" ref="partner_delta_external_supplier" />
+        <field name="invoice_date">2026-04-12</field>
+        <field name="date">2026-04-12</field>
+        <field name="currency_id" ref="base.PLN" />
+        <field name="invoice_line_ids"
+            eval="[Command.create({
+            'name': 'External services',
+            'account_id': ref('account.%s_chart70010300' % ref('company_delta_pl')),
+            'price_unit': 20000,
+            'tax_ids': [Command.clear()],
+        })]" />
+    </record>
+
+    <!-- Post each company's batch in its own company context. -->
+    <function model="account.move" name="action_post"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <value
+            eval="[
+            ref('move_us_opening_capital'), ref('move_us_loan_ua'), ref('bill_us_ua_01'),
+            ref('bill_us_pl_01'), ref('bill_us_ua_02'), ref('bill_us_pl_02'),
+            ref('bill_us_ua_03'), ref('bill_us_pl_03'), ref('credit_us_pl_02'),
+            ref('move_us_payment_pl'), ref('invoice_us_external_01'), ref('bill_us_external_01'),
+            ref('invoice_us_external_02'), ref('bill_us_external_02'), ref('invoice_us_external_03'),
+            ref('bill_us_external_03'), ref('invoice_us_external_04'), ref('bill_us_external_04'),
+        ]" />
+    </function>
+
+    <function model="account.move" name="action_post"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <value
+            eval="[
+            ref('move_ua_loan_us'), ref('invoice_ua_us_01'), ref('invoice_ua_us_02'),
+            ref('invoice_ua_us_03'), ref('invoice_ua_external_01'), ref('bill_ua_external_01'),
+            ref('invoice_ua_external_02'), ref('bill_ua_external_02'), ref('invoice_ua_external_03'),
+            ref('bill_ua_external_03'), ref('invoice_ua_external_04'), ref('bill_ua_external_04'),
+        ]" />
+    </function>
+
+    <function model="account.move" name="action_post"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <value
+            eval="[
+            ref('invoice_pl_us_01'), ref('invoice_pl_us_02'), ref('invoice_pl_us_03'),
+            ref('credit_pl_us_02'), ref('move_pl_payment_us'), ref('invoice_pl_external_01'),
+            ref('bill_pl_external_01'), ref('invoice_pl_external_02'), ref('bill_pl_external_02'),
+            ref('invoice_pl_external_03'), ref('bill_pl_external_03'), ref('invoice_pl_external_04'),
+            ref('bill_pl_external_04'),
+        ]" />
+    </function>
+</odoo>

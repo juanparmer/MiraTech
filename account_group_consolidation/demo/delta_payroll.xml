@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- The illustrative rules book gross salary without statutory deductions. -->
+    <!-- US payroll in the operating company's currency. -->
+    <record forcecreate="0" id="payroll_type_delta_us" model="hr.payroll.structure.type"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="name">Delta US Monthly Demo</field>
+        <field name="country_id" ref="base.us" />
+        <field name="wage_type">monthly</field>
+    </record>
+    <record forcecreate="0" id="payroll_structure_delta_us" model="hr.payroll.structure"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="name">Delta US Demo Payroll</field>
+        <field name="type_id" ref="payroll_type_delta_us" />
+        <field name="country_id" ref="base.us" />
+        <field name="journal_id"
+            eval="ref('account.%s_hr_payroll_account_journal' % ref('company_delta_us'))" />
+        <field name="rule_ids" eval="[Command.clear()]" />
+        <field name="use_worked_day_lines" eval="False" />
+    </record>
+    <record forcecreate="0" id="basic_delta_us" model="hr.salary.rule"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="name">Salary expense</field>
+        <field name="code">BASIC</field>
+        <field name="sequence" eval="10" />
+        <field name="category_ids" eval="[Command.set([ref('hr_payroll.BASIC')])]" />
+        <field name="struct_ids" eval="[Command.link(ref('payroll_structure_delta_us'))]" />
+        <field name="country_id" ref="base.us" />
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = version.wage</field>
+        <field name="account_debit"
+            eval="ref('account.%s_account_account_us_salaries' % ref('company_delta_us'))" />
+    </record>
+    <record forcecreate="0" id="net_delta_us" model="hr.salary.rule"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="name">Salary payable</field>
+        <field name="code">NET</field>
+        <field name="sequence" eval="20" />
+        <field name="category_ids" eval="[Command.set([ref('hr_payroll.NET')])]" />
+        <field name="struct_ids" eval="[Command.link(ref('payroll_structure_delta_us'))]" />
+        <field name="country_id" ref="base.us" />
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories['BASIC']</field>
+        <field name="account_credit"
+            eval="ref('account.%s_account_account_us_salary_payable' % ref('company_delta_us'))" />
+        <field name="employee_move_line" eval="True" />
+    </record>
+
+    <record forcecreate="0" id="employee_delta_us" model="hr.employee"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="name">Avery Morgan (demo)</field>
+        <field name="company_id" ref="company_delta_us" />
+        <field name="country_id" ref="base.us" />
+        <field name="job_title">Client Services Specialist</field>
+        <field name="date_version">2026-01-01</field>
+        <field name="contract_date_start">2026-01-01</field>
+        <field name="structure_type_id" ref="payroll_type_delta_us" />
+        <field name="wage" eval="5000" />
+    </record>
+    <record forcecreate="0" id="payslip_delta_us_march" model="hr.payslip"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <field name="employee_id" ref="employee_delta_us" />
+        <field name="version_id" model="hr.employee"
+            eval="obj(ref('employee_delta_us')).version_id.id" />
+        <field name="company_id" ref="company_delta_us" />
+        <field name="struct_id" ref="payroll_structure_delta_us" />
+        <field name="date_from">2026-03-01</field>
+        <field name="date_to">2026-03-31</field>
+    </record>
+    <function model="hr.payslip" name="compute_sheet"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <value eval="[ref('payslip_delta_us_march')]" />
+    </function>
+    <function model="hr.payslip" name="action_payslip_done"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <value eval="[ref('payslip_delta_us_march')]" />
+    </function>
+    <function model="account.move" name="action_post"
+        context="{'allowed_company_ids': [ref('company_delta_us')]}">
+        <value model="hr.payslip" eval="obj(ref('payslip_delta_us_march')).move_id.ids" />
+    </function>
+
+    <!-- UA payroll in the operating company's currency. -->
+    <record forcecreate="0" id="payroll_type_delta_ua" model="hr.payroll.structure.type"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="name">Delta UA Monthly Demo</field>
+        <field name="country_id" ref="base.ua" />
+        <field name="wage_type">monthly</field>
+    </record>
+    <record forcecreate="0" id="payroll_structure_delta_ua" model="hr.payroll.structure"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="name">Delta UA Demo Payroll</field>
+        <field name="type_id" ref="payroll_type_delta_ua" />
+        <field name="country_id" ref="base.ua" />
+        <field name="journal_id"
+            eval="ref('account.%s_hr_payroll_account_journal' % ref('company_delta_ua'))" />
+        <field name="rule_ids" eval="[Command.clear()]" />
+        <field name="use_worked_day_lines" eval="False" />
+    </record>
+    <record forcecreate="0" id="basic_delta_ua" model="hr.salary.rule"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="name">Salary expense</field>
+        <field name="code">BASIC</field>
+        <field name="sequence" eval="10" />
+        <field name="category_ids" eval="[Command.set([ref('hr_payroll.BASIC')])]" />
+        <field name="struct_ids" eval="[Command.link(ref('payroll_structure_delta_ua'))]" />
+        <field name="country_id" ref="base.ua" />
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = version.wage</field>
+        <field name="account_debit" eval="ref('account.%s_ua_psbp_811' % ref('company_delta_ua'))" />
+    </record>
+    <record forcecreate="0" id="net_delta_ua" model="hr.salary.rule"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="name">Salary payable</field>
+        <field name="code">NET</field>
+        <field name="sequence" eval="20" />
+        <field name="category_ids" eval="[Command.set([ref('hr_payroll.NET')])]" />
+        <field name="struct_ids" eval="[Command.link(ref('payroll_structure_delta_ua'))]" />
+        <field name="country_id" ref="base.ua" />
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories['BASIC']</field>
+        <field name="account_credit" eval="ref('account.%s_ua_psbp_661' % ref('company_delta_ua'))" />
+        <field name="employee_move_line" eval="True" />
+    </record>
+
+    <record forcecreate="0" id="employee_delta_ua" model="hr.employee"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="name">Olena Kovalenko (demo)</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="country_id" ref="base.ua" />
+        <field name="job_title">Software Engineer</field>
+        <field name="date_version">2026-01-01</field>
+        <field name="contract_date_start">2026-01-01</field>
+        <field name="structure_type_id" ref="payroll_type_delta_ua" />
+        <field name="wage" eval="80000" />
+    </record>
+    <record forcecreate="0" id="payslip_delta_ua_march" model="hr.payslip"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <field name="employee_id" ref="employee_delta_ua" />
+        <field name="version_id" model="hr.employee"
+            eval="obj(ref('employee_delta_ua')).version_id.id" />
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="struct_id" ref="payroll_structure_delta_ua" />
+        <field name="date_from">2026-03-01</field>
+        <field name="date_to">2026-03-31</field>
+    </record>
+    <function model="hr.payslip" name="compute_sheet"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <value eval="[ref('payslip_delta_ua_march')]" />
+    </function>
+    <function model="hr.payslip" name="action_payslip_done"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <value eval="[ref('payslip_delta_ua_march')]" />
+    </function>
+    <function model="account.move" name="action_post"
+        context="{'allowed_company_ids': [ref('company_delta_ua')]}">
+        <value model="hr.payslip" eval="obj(ref('payslip_delta_ua_march')).move_id.ids" />
+    </function>
+
+    <!-- PL payroll in the operating company's currency. -->
+    <record forcecreate="0" id="payroll_type_delta_pl" model="hr.payroll.structure.type"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="name">Delta PL Monthly Demo</field>
+        <field name="country_id" ref="base.pl" />
+        <field name="wage_type">monthly</field>
+    </record>
+    <record forcecreate="0" id="payroll_structure_delta_pl" model="hr.payroll.structure"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="name">Delta PL Demo Payroll</field>
+        <field name="type_id" ref="payroll_type_delta_pl" />
+        <field name="country_id" ref="base.pl" />
+        <field name="journal_id"
+            eval="ref('account.%s_hr_payroll_account_journal' % ref('company_delta_pl'))" />
+        <field name="rule_ids" eval="[Command.clear()]" />
+        <field name="use_worked_day_lines" eval="False" />
+    </record>
+    <record forcecreate="0" id="basic_delta_pl" model="hr.salary.rule"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="name">Salary expense</field>
+        <field name="code">BASIC</field>
+        <field name="sequence" eval="10" />
+        <field name="category_ids" eval="[Command.set([ref('hr_payroll.BASIC')])]" />
+        <field name="struct_ids" eval="[Command.link(ref('payroll_structure_delta_pl'))]" />
+        <field name="country_id" ref="base.pl" />
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = version.wage</field>
+        <field name="account_debit" eval="ref('account.%s_chart40040100' % ref('company_delta_pl'))" />
+    </record>
+    <record forcecreate="0" id="net_delta_pl" model="hr.salary.rule"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="name">Salary payable</field>
+        <field name="code">NET</field>
+        <field name="sequence" eval="20" />
+        <field name="category_ids" eval="[Command.set([ref('hr_payroll.NET')])]" />
+        <field name="struct_ids" eval="[Command.link(ref('payroll_structure_delta_pl'))]" />
+        <field name="country_id" ref="base.pl" />
+        <field name="condition_select">none</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = categories['BASIC']</field>
+        <field name="account_credit"
+            eval="ref('account.%s_chart23000100' % ref('company_delta_pl'))" />
+        <field name="employee_move_line" eval="True" />
+    </record>
+
+    <record forcecreate="0" id="employee_delta_pl" model="hr.employee"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="name">Marta Zielinska (demo)</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="country_id" ref="base.pl" />
+        <field name="job_title">Product Designer</field>
+        <field name="date_version">2026-01-01</field>
+        <field name="contract_date_start">2026-01-01</field>
+        <field name="structure_type_id" ref="payroll_type_delta_pl" />
+        <field name="wage" eval="12000" />
+    </record>
+    <record forcecreate="0" id="payslip_delta_pl_march" model="hr.payslip"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <field name="employee_id" ref="employee_delta_pl" />
+        <field name="version_id" model="hr.employee"
+            eval="obj(ref('employee_delta_pl')).version_id.id" />
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="struct_id" ref="payroll_structure_delta_pl" />
+        <field name="date_from">2026-03-01</field>
+        <field name="date_to">2026-03-31</field>
+    </record>
+    <function model="hr.payslip" name="compute_sheet"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <value eval="[ref('payslip_delta_pl_march')]" />
+    </function>
+    <function model="hr.payslip" name="action_payslip_done"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <value eval="[ref('payslip_delta_pl_march')]" />
+    </function>
+    <function model="account.move" name="action_post"
+        context="{'allowed_company_ids': [ref('company_delta_pl')]}">
+        <value model="hr.payslip" eval="obj(ref('payslip_delta_pl_march')).move_id.ids" />
+    </function>
+</odoo>

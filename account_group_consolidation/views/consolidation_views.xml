@@ -1,0 +1,71 @@
+<odoo>
+    <record id="consolidation_group_list" model="ir.ui.view">
+        <field name="name">account.consolidation.group.list</field>
+        <field name="model">account.consolidation.group</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="member_company_ids" widget="many2many_tags" />
+                <field name="elimination_company_id" />
+            </list>
+        </field>
+    </record>
+    <record id="consolidation_group_form" model="ir.ui.view">
+        <field name="name">account.consolidation.group.form</field>
+        <field name="model">account.consolidation.group</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="member_company_ids" widget="many2many_tags"
+                            options="{'no_create': True}" />
+                        <field name="elimination_company_id" options="{'no_create': True}" />
+                        <field name="journal_id" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="consolidation_group_action" model="ir.actions.act_window">
+        <field name="name">Consolidation Groups</field>
+        <field name="res_model">account.consolidation.group</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="consolidation_wizard_view" model="ir.ui.view">
+        <field name="name">account.consolidation.wizard.form</field>
+        <field name="model">account.consolidation.wizard</field>
+        <field name="arch" type="xml">
+            <form dialog_size="large">
+                <sheet>
+                    <group>
+                        <field name="group_id" options="{'no_create': True}" />
+                        <field name="month" />
+                    </group>
+                    <field name="report_html" nolabel="1" invisible="not report_html" />
+                </sheet>
+                <footer>
+                    <button name="action_close" string="Close and show statements" type="object"
+                        class="btn-primary" />
+                    <button name="action_eliminations" string="Open elimination entries"
+                        type="object" class="btn-secondary" />
+                    <button string="Close" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="consolidation_wizard_action" model="ir.actions.act_window">
+        <field name="name">Monthly Consolidation</field>
+        <field name="res_model">account.consolidation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="consolidation_wizard_view" />
+        <field name="target">new</field>
+    </record>
+    <menuitem id="consolidation_menu" name="Group Consolidation" parent="accountant.menu_accounting"
+        groups="account.group_account_manager" sequence="25" />
+    <menuitem id="consolidation_wizard_menu" name="Monthly Consolidation"
+        parent="consolidation_menu"
+        action="consolidation_wizard_action" sequence="10" />
+    <menuitem id="consolidation_groups_menu" name="Groups" parent="consolidation_menu"
+        action="consolidation_group_action" sequence="20" />
+</odoo>

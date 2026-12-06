@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="partner_delta_us" model="res.partner">
+        <field name="name">Delta US Inc.</field>
+        <field name="country_id" ref="base.us" />
+        <field name="state_id" ref="base.state_us_30" />
+    </record>
+    <record id="partner_delta_ua" model="res.partner">
+        <field name="name">Delta Ukraine LLC</field>
+        <field name="country_id" ref="base.ua" />
+    </record>
+    <record id="partner_delta_pl" model="res.partner">
+        <field name="name">Delta Poland sp. z o.o.</field>
+        <field name="country_id" ref="base.pl" />
+    </record>
+    <record id="partner_delta_external_customer" model="res.partner">
+        <field name="name">Delta Demo External Customer</field>
+    </record>
+    <record id="partner_delta_external_supplier" model="res.partner">
+        <field name="name">Delta Demo External Supplier</field>
+    </record>
+
+    <record id="company_delta_us" model="res.company">
+        <field name="name">Delta US Inc.</field>
+        <field name="partner_id" ref="partner_delta_us" />
+        <field name="currency_id" ref="base.USD" />
+        <field name="paperformat_id" ref="base.paperformat_us" />
+    </record>
+    <record id="company_delta_ua" model="res.company">
+        <field name="name">Delta Ukraine LLC</field>
+        <field name="partner_id" ref="partner_delta_ua" />
+        <field name="currency_id" ref="base.UAH" />
+    </record>
+    <record id="company_delta_pl" model="res.company">
+        <field name="name">Delta Poland sp. z o.o.</field>
+        <field name="partner_id" ref="partner_delta_pl" />
+        <field name="currency_id" ref="base.PLN" />
+    </record>
+    <record id="company_delta_eliminations" model="res.company">
+        <field name="name">Delta Group Eliminations</field>
+        <field name="currency_id" ref="base.USD" />
+    </record>
+
+    <function model="res.users" name="write">
+        <value eval="[ref('base.user_root'), ref('base.user_admin')]" />
+        <value
+            eval="{'company_ids': [
+            Command.link(ref('company_delta_us')),
+            Command.link(ref('company_delta_ua')),
+            Command.link(ref('company_delta_pl')),
+            Command.link(ref('company_delta_eliminations')),
+        ]}" />
+    </function>
+
+    <function model="account.chart.template" name="try_loading">
+        <value eval="[]" />
+        <value>us</value>
+        <value model="res.company" eval="obj(ref('company_delta_us'))" />
+    </function>
+    <function model="account.chart.template" name="try_loading">
+        <value eval="[]" />
+        <value>ua_psbo</value>
+        <value model="res.company" eval="obj(ref('company_delta_ua'))" />
+    </function>
+    <function model="account.chart.template" name="try_loading">
+        <value eval="[]" />
+        <value>pl</value>
+        <value model="res.company" eval="obj(ref('company_delta_pl'))" />
+    </function>
+    <function model="account.chart.template" name="try_loading">
+        <value eval="[]" />
+        <value>generic_coa</value>
+        <value model="res.company" eval="obj(ref('company_delta_eliminations'))" />
+    </function>
+
+    <record id="rate_delta_ua_usd" model="res.currency.rate">
+        <field name="name">2026-01-01</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="currency_id" ref="base.USD" />
+        <field name="rate">1</field>
+    </record>
+    <record id="rate_delta_ua_uah" model="res.currency.rate">
+        <field name="name">2026-01-01</field>
+        <field name="company_id" ref="company_delta_ua" />
+        <field name="currency_id" ref="base.UAH" />
+        <field name="rate">40</field>
+    </record>
+    <record id="rate_delta_pl_usd" model="res.currency.rate">
+        <field name="name">2026-01-01</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="currency_id" ref="base.USD" />
+        <field name="rate">1</field>
+    </record>
+    <record id="rate_delta_pl_pln" model="res.currency.rate">
+        <field name="name">2026-01-01</field>
+        <field name="company_id" ref="company_delta_pl" />
+        <field name="currency_id" ref="base.PLN" />
+        <field name="rate">4</field>
+    </record>
+
+    <record id="group_delta" model="account.consolidation.group">
+        <field name="name">Delta Group (demo)</field>
+        <field name="member_company_ids"
+            eval="[Command.set([
+            ref('company_delta_us'), ref('company_delta_ua'), ref('company_delta_pl'),
+        ])]" />
+        <field name="elimination_company_id" ref="company_delta_eliminations" />
+    </record>
+</odoo>
