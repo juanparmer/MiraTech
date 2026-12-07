@@ -14,7 +14,10 @@ FIXTURE_MARKERS = {
 
 
 def load_demo(env):
-    """Load this addon's native fixtures on an already installed database."""
+    """Load missing Delta demo fixture sets and return the consolidation group.
+
+    The caller controls the transaction commit.
+    """
     env = env(su=True, context=dict(env.context, install_demo=True))
     env.cr.execute(SQL("SELECT pg_advisory_xact_lock(%s)", 620202603))
     with env.cr.savepoint():

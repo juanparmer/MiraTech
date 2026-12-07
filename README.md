@@ -16,6 +16,13 @@ On an existing installation, load any missing Delta demo fixture sets with one c
 printf '%s\n' 'from odoo.addons.account_group_consolidation.demo_data import load_demo; load_demo(env); env.cr.commit()' | odoo shell -d DB --no-http
 ```
 
+Use the Odoo CLI command to see the available options or load the same demo data. Replace ADDONS_PATH with your comma-separated Odoo addon paths, including the directory containing this addon.
+
+```bash
+odoo --addons-path=ADDONS_PATH consolidation_demo --help
+odoo --addons-path=ADDONS_PATH consolidation_demo -c odoo.conf -d DB
+```
+
 The loader uses the same XML files as installation and can be rerun. The fixtures grant the database administrator access to the four Delta companies.
 
 After copying the addon into a running Docker container, upgrade it with the Odoo CLI and restart the web container. The CLI and web server run in separate processes, so the web process needs a restart to see newly added addon files.

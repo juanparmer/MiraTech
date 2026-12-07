@@ -17,6 +17,13 @@ On an existing installation, use the same XML loader to add any missing demo rec
 printf '%s\n' 'from odoo.addons.account_group_consolidation.demo_data import load_demo; load_demo(env); env.cr.commit()' | odoo shell -d DB --no-http
 ```
 
+Use the Odoo CLI command to see the available options or load the same demo data. Replace ADDONS_PATH with your comma-separated Odoo addon paths, including the directory containing this addon.
+
+```bash
+odoo --addons-path=ADDONS_PATH consolidation_demo --help
+odoo --addons-path=ADDONS_PATH consolidation_demo -c odoo.conf -d DB
+```
+
 The demo creates Delta US (USD), Delta Ukraine (UAH), and Delta Poland (PLN) with their local charts of accounts. It also creates **Delta Group Eliminations**, a dedicated USD elimination company with its own journal. The data includes invoices, a partial credit note, a loan, a payment in transit, payroll, and external sales. In May, Odoo's standard Intercompany rules create two vendor bills in Delta US and link each bill to its source customer invoice.
 
 ## Run a monthly close
@@ -37,7 +44,7 @@ The close reads the operating companies' posted journal items through month end.
 | Intercompany loan | Eliminates the loan asset and liability. |
 | Intercompany payment recorded in different months | Offsets trade balances and records the difference in bank timing as cash in transit until the other company posts its side of the payment. |
 
-The addon groups adjustments by month and account type and posts the difference in the elimination company's **Group eliminations** journal (`GCEL)), dated at month end. Running the close again with the same data reuses the existing entries. If source amounts change, the next close posts only the difference and preserves the audit trail. The affected period must be open for posting in Odoo.
+The addon groups adjustments by month and account type and posts the difference in the elimination company's **Group eliminations** journal (`GCEL`), dated at month end. Running the close again with the same data reuses the existing entries. If source amounts change, the next close posts only the difference and preserves the audit trail. The affected period must be open for posting in Odoo.
 
 The profit and loss statement shows revenue and expenses for the month. The balance sheet shows cumulative balances through month end. Each company column uses that company's books, and the group column includes the elimination entries. Odoo's standard financial report is available through its own action. The demo intercompany invoices and credit notes use untaxed services.
 

@@ -68,6 +68,7 @@ class ConsolidationGroup(models.Model):
 
     @api.constrains("member_company_ids", "elimination_company_id")
     def _check_companies(self):
+        """Require two operating companies and a separate USD elimination company."""
         for group in self:
             if len(group.member_company_ids) < 2:
                 raise ValidationError(_("Select at least two operating companies."))
@@ -81,6 +82,7 @@ class ConsolidationGroup(models.Model):
                 raise ValidationError(_("The elimination company must use USD."))
 
     def write(self, vals):
+        """Keep the original company scope once elimination entries exist."""
         if {"member_company_ids", "elimination_company_id"} & vals.keys():
             if self.env["account.move"].search_count(
                 [("consolidation_group_id", "in", self.ids)], limit=1
@@ -93,6 +95,7 @@ class ConsolidationGroup(models.Model):
         return super().write(vals)
 
     def _with_group_companies(self):
+        """Set the company scope for the close after checking the user's access."""
         self.ensure_one()
         companies = self.member_company_ids | self.elimination_company_id
         if not companies <= self.env.user.company_ids and not self.env.su:
@@ -102,6 +105,7 @@ class ConsolidationGroup(models.Model):
         return self.with_context(allowed_company_ids=companies.ids)
 
     def _source_lines(self, end):
+        """Return posted operating-company journal items through the cutoff date."""
         return self.env["account.move.line"].search(
             [
                 ("company_id", "in", self.member_company_ids.ids),
@@ -114,6 +118,7 @@ class ConsolidationGroup(models.Model):
         )
 
     def _usd_converter(self):
+        """Return a converter that caches dated source-company exchange rates."""
         usd = self.env.ref("base.USD")
 
         @lru_cache(maxsize=None)
@@ -150,6 +155,7 @@ class ConsolidationGroup(models.Model):
         return convert
 
     def _adjustment_amounts(self, source, convert):
+        """Calculate monthly eliminations by account type and track their sources."""
         by_month = defaultdict(lambda: defaultdict(float))
         sources = defaultdict(lambda: self.env["account.move"])
         missing = []
@@ -232,6 +238,7 @@ class ConsolidationGroup(models.Model):
         return by_month, sources
 
     def _elimination_entries(self, end):
+        """Return the group's elimination entries through the cutoff date."""
         return self.env["account.move"].search(
             [
                 ("company_id", "=", self.elimination_company_id.id),
@@ -242,6 +249,7 @@ class ConsolidationGroup(models.Model):
         )
 
     def _elimination_account(self, bucket):
+        """Find or create the elimination-company account for a reporting category."""
         company = self.elimination_company_id
         label = dict(
             self.env["account.account"]
@@ -280,6 +288,7 @@ class ConsolidationGroup(models.Model):
         )
 
     def _entry_bucket(self, line):
+        """Map an elimination journal item to its report category."""
         return next(
             (
                 bucket
@@ -290,6 +299,7 @@ class ConsolidationGroup(models.Model):
         )
 
     def _post_eliminations(self, end):
+        """Post the difference between required and existing monthly eliminations."""
         self = self._with_group_companies()
         self._check_companies()
         self.env.cr.execute(
@@ -386,6 +396,7 @@ class ConsolidationGroup(models.Model):
         return moves.sorted(key=lambda move: (move.date, move.id), reverse=True)
 
     def _statement(self, start, end):
+        """Compute monthly profit and loss and cumulative balance sheet figures."""
         self = self._with_group_companies()
         local = {company.id: defaultdict(float) for company in self.member_company_ids}
         consolidated = defaultdict(float)

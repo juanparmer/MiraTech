@@ -27,9 +27,11 @@ class ConsolidationWizard(models.TransientModel):
 
     @api.onchange("group_id", "month")
     def _clear_report(self):
+        """Clear figures calculated for a different group or month."""
         self.report_html = False
 
     def action_close(self):
+        """Post the required adjustments and reopen the wizard with the monthly statements."""
         self.ensure_one()
         start = date_utils.start_of(self.month, "month")
         end = date_utils.end_of(self.month, "month")
@@ -46,6 +48,7 @@ class ConsolidationWizard(models.TransientModel):
         return action
 
     def action_eliminations(self):
+        """Open the group's elimination entries through the selected month end."""
         self.ensure_one()
         group = self.group_id._with_group_companies()
         return {
@@ -64,6 +67,7 @@ class ConsolidationWizard(models.TransientModel):
         }
 
     def _format_report(self, local, consolidated):
+        """Render the local and consolidated statement columns for the wizard."""
         labels = dict(
             self.env["account.account"]
             ._fields["account_type"]

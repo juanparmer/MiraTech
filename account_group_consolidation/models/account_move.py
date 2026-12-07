@@ -41,6 +41,7 @@ class AccountMove(models.Model):
     )
 
     def _inter_company_prepare_invoice_data(self, invoice_type):
+        """Propagate the consolidation treatment and reference to a mirror document."""
         values = super()._inter_company_prepare_invoice_data(invoice_type)
         if self.consolidation_kind == "document":
             values.update(
