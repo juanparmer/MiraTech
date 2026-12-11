@@ -14,6 +14,13 @@ PROFIT_TYPES = {
     "expense_other",
 }
 TRADE_TYPES = {"asset_receivable", "liability_payable"}
+LOAN_TYPES = {
+    "asset_current",
+    "asset_non_current",
+    "liability_current",
+    "liability_non_current",
+}
+CASH_TYPE = "asset_cash"
 TRANSIT = "cash_in_transit"
 DIFFERENCES = "consolidation_difference"
 SPECIAL_ACCOUNTS = {
@@ -158,83 +165,58 @@ class ConsolidationGroup(models.Model):
         """Calculate monthly eliminations by account type and track their sources."""
         by_month = defaultdict(lambda: defaultdict(float))
         sources = defaultdict(lambda: self.env["account.move"])
-        missing = []
         counterparties = self.member_company_ids.mapped(
             "partner_id.commercial_partner_id"
         )
         for move, lines in source.grouped("move_id").items():
             partner = move.partner_id.commercial_partner_id
-            internal_document = (
-                move.is_invoice()
-                and partner in counterparties
-                and partner != move.company_id.partner_id.commercial_partner_id
-            )
-            if not move.consolidation_kind and not internal_document:
-                continue
-            if (
-                not move.consolidation_kind
-                or not (move.consolidation_reference or "").strip()
-            ):
-                missing.append(move.display_name)
-                continue
+            is_invoice = move.is_invoice()
+            if not is_invoice:
+                line_partners = lines.partner_id.commercial_partner_id
+                if partner and line_partners - partner:
+                    continue
+                if not partner and len(line_partners) == 1:
+                    partner = line_partners
             if (
                 partner not in counterparties
                 or partner == move.company_id.partner_id.commercial_partner_id
             ):
-                raise UserError(
-                    _("Select another operating company as the partner on %s.")
-                    % move.display_name
-                )
-            kind = move.consolidation_kind
-            if (kind == "document") != bool(move.is_invoice()):
-                raise UserError(
-                    _("The intercompany treatment does not match the entry type on %s.")
-                    % move.display_name
-                )
-            if kind == "document" and any(lines.mapped("tax_line_id")):
-                raise UserError(
-                    _("Tagged invoices with tax are outside the supported scope: %s.")
-                    % move.display_name
-                )
+                continue
+
+            account_types = set(lines.account_id.mapped("account_type"))
+            if is_invoice:
+                if any(lines.mapped("tax_line_id")):
+                    raise UserError(
+                        _("Intercompany invoices with tax are outside the supported scope: %s.")
+                        % move.display_name
+                    )
+                if not account_types <= PROFIT_TYPES | TRADE_TYPES:
+                    raise UserError(
+                        _("Unsupported account type on intercompany document %s.")
+                        % move.display_name
+                    )
+            elif move.move_type == "entry":
+                # Cash against trade accounts represents a payment. Cash
+                # against current or long-term financing accounts represents a loan.
+                other_types = account_types - {CASH_TYPE}
+                if CASH_TYPE not in account_types or not other_types:
+                    continue
+                if not (other_types <= TRADE_TYPES or other_types <= LOAN_TYPES):
+                    continue
+            else:
+                continue
+
             month = date_utils.end_of(move.date, "month")
             sources[month] |= move
             adjustment = defaultdict(float)
             for line in lines:
                 account_type = line.account_id.account_type
-                if (
-                    kind == "document"
-                    and account_type not in PROFIT_TYPES | TRADE_TYPES
-                ):
-                    raise UserError(
-                        _("Unsupported account type on intercompany document %s.")
-                        % move.display_name
-                    )
-                if kind != "document":
-                    if account_type == "asset_cash":
-                        account_type = TRANSIT
-                    elif kind == "payment" and account_type not in TRADE_TYPES:
-                        raise UserError(
-                            _(
-                                "Use cash and a receivable or payable on tagged payment %s."
-                            )
-                            % move.display_name
-                        )
-                    elif kind == "loan" and not account_type.startswith(
-                        ("asset_", "liability_")
-                    ):
-                        raise UserError(
-                            _("Use cash, a loan asset or a loan liability on %s.")
-                            % move.display_name
-                        )
+                if account_type == CASH_TYPE:
+                    account_type = TRANSIT
                 adjustment[account_type] -= convert(line)
             adjustment[DIFFERENCES] -= sum(adjustment.values())
             for account_type, amount in adjustment.items():
                 by_month[month][account_type] += amount
-        if missing:
-            raise UserError(
-                _("Set the intercompany treatment and reference on: %s")
-                % ", ".join(sorted(set(missing)))
-            )
         return by_month, sources
 
     def _elimination_entries(self, end):

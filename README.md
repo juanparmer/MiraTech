@@ -63,4 +63,4 @@ odoo -d DB -u account_group_consolidation --test-tags /account_group_consolidati
 
 ## Standard Odoo features used
 
-The addon uses standard companies, currencies and exchange rates, journals, posted invoices, credit notes and entries. It adds intercompany tags, a group configuration and a monthly wizard. The wizard reads the operating-company ledgers and posts elimination entries to a dedicated USD company. See [Design decision](DECISIONS.md) and [Assumptions](ASSUMPTIONS.md).
+The addon uses standard companies, currencies and exchange rates, journals, posted invoices, credit notes and entries. It adds a group configuration and a monthly wizard. The wizard identifies intercompany movements from their counterparty and accounting data, then posts elimination entries to a dedicated USD company. See the [developer guide](DEVELOPER_GUIDE.md) for the assignment, code map, and design decisions.

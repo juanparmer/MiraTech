@@ -76,8 +76,6 @@
         <field name="date">2026-05-18</field>
         <field name="invoice_origin">DELTA-US-UA-MAY</field>
         <field name="currency_id" ref="base.USD" />
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">DELTA-US-UA-MAY</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'Engineering services',
@@ -148,8 +146,6 @@
         <field name="date">2026-05-21</field>
         <field name="invoice_origin">DELTA-US-PL-MAY</field>
         <field name="currency_id" ref="base.USD" />
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">DELTA-US-PL-MAY</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'Product design services',

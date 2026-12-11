@@ -24,8 +24,6 @@
         <field name="partner_id" ref="partner_delta_ua" />
         <field name="date">2026-01-15</field>
         <field name="ref">LOAN-US-UA</field>
-        <field name="consolidation_kind">loan</field>
-        <field name="consolidation_reference">LOAN-US-UA</field>
         <field name="line_ids" model="account.journal"
             eval="[
             Command.create({'name': 'LOAN-US-UA', 'account_id': ref('account.%s_account_account_us_non_current_assets' % ref('company_delta_us')),
@@ -42,8 +40,6 @@
         <field name="partner_id" ref="partner_delta_us" />
         <field name="date">2026-01-15</field>
         <field name="ref">LOAN-US-UA</field>
-        <field name="consolidation_kind">loan</field>
-        <field name="consolidation_reference">LOAN-US-UA</field>
         <field name="line_ids" model="account.journal"
             eval="[
             Command.create({'name': 'LOAN-US-UA', 'account_id': obj(ref('account.%s_bank' % ref('company_delta_ua'))).default_account_id.id,
@@ -64,8 +60,6 @@
         <field name="date">2026-01-25</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">UA-US-01</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">UA-US-01</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'UA-US-01',
@@ -85,8 +79,6 @@
         <field name="date">2026-01-25</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">UA-US-01</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">UA-US-01</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'UA-US-01',
@@ -106,8 +98,6 @@
         <field name="date">2026-01-25</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">PL-US-01</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">PL-US-01</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'PL-US-01',
@@ -127,8 +117,6 @@
         <field name="date">2026-01-25</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">PL-US-01</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">PL-US-01</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'PL-US-01',
@@ -148,8 +136,6 @@
         <field name="date">2026-02-25</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">UA-US-02</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">UA-US-02</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'UA-US-02',
@@ -169,8 +155,6 @@
         <field name="date">2026-02-25</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">UA-US-02</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">UA-US-02</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'UA-US-02',
@@ -190,8 +174,6 @@
         <field name="date">2026-02-25</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">PL-US-02</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">PL-US-02</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'PL-US-02',
@@ -211,8 +193,6 @@
         <field name="date">2026-02-25</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">PL-US-02</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">PL-US-02</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'PL-US-02',
@@ -232,8 +212,6 @@
         <field name="date">2026-03-31</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">UA-US-03</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">UA-US-03</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'UA-US-03',
@@ -253,8 +231,6 @@
         <field name="date">2026-04-02</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">UA-US-03</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">UA-US-03</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'UA-US-03',
@@ -274,8 +250,6 @@
         <field name="date">2026-03-25</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">PL-US-03</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">PL-US-03</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'PL-US-03',
@@ -295,8 +269,6 @@
         <field name="date">2026-03-25</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">PL-US-03</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">PL-US-03</field>
         <field name="invoice_line_ids"
             eval="[Command.create({
             'name': 'PL-US-03',
@@ -317,8 +289,6 @@
         <field name="date">2026-02-27</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">PL-US-02-CREDIT</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">PL-US-02-CREDIT</field>
         <field name="reversed_entry_id" ref="invoice_pl_us_02" />
         <field name="invoice_line_ids"
             eval="[Command.create({
@@ -339,8 +309,6 @@
         <field name="date">2026-02-27</field>
         <field name="currency_id" ref="base.USD" />
         <field name="ref">PL-US-02-CREDIT</field>
-        <field name="consolidation_kind">document</field>
-        <field name="consolidation_reference">PL-US-02-CREDIT</field>
         <field name="reversed_entry_id" ref="bill_us_pl_02" />
         <field name="invoice_line_ids"
             eval="[Command.create({
@@ -359,8 +327,6 @@
         <field name="partner_id" ref="partner_delta_pl" />
         <field name="date">2026-03-31</field>
         <field name="ref">PAY-US-PL</field>
-        <field name="consolidation_kind">payment</field>
-        <field name="consolidation_reference">PAY-US-PL</field>
         <field name="line_ids" model="account.journal"
             eval="[
             Command.create({'name': 'PAY-US-PL', 'account_id': ref('account.%s_account_account_us_payable' % ref('company_delta_us')),
@@ -377,8 +343,6 @@
         <field name="partner_id" ref="partner_delta_us" />
         <field name="date">2026-04-01</field>
         <field name="ref">PAY-US-PL</field>
-        <field name="consolidation_kind">payment</field>
-        <field name="consolidation_reference">PAY-US-PL</field>
         <field name="line_ids" model="account.journal"
             eval="[
             Command.create({'name': 'PAY-US-PL', 'account_id': obj(ref('account.%s_bank' % ref('company_delta_pl'))).default_account_id.id,

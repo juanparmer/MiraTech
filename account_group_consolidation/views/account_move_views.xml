@@ -4,17 +4,12 @@
         <field name="model">account.move</field>
         <field name="inherit_id" ref="account.view_move_form" />
         <field name="arch" type="xml">
-            <xpath expr="//notebook" position="inside">
-                <page name="intercompany_consolidation" string="Consolidation"
+            <xpath expr="//notebook" position="before">
+                <group name="consolidation_audit" invisible="not consolidation_group_id"
                     groups="account.group_account_manager">
-                    <group>
-                        <field name="consolidation_group_id" invisible="not consolidation_group_id" />
-                        <field name="consolidation_source_move_ids" widget="many2many_tags"
-                            invisible="not consolidation_group_id" />
-                        <field name="consolidation_kind" invisible="consolidation_group_id" />
-                        <field name="consolidation_reference" invisible="consolidation_group_id" />
-                    </group>
-                </page>
+                    <field name="consolidation_group_id" />
+                    <field name="consolidation_source_move_ids" widget="many2many_tags" />
+                </group>
             </xpath>
         </field>
     </record>

@@ -30,9 +30,9 @@ The demo creates Delta US (USD), Delta Ukraine (UAH), and Delta Poland (PLN) wit
 
 1. Sign in as an Accounting Administrator and select the group companies, including the elimination company.
 2. In **Accounting → Group Consolidation → Groups**, configure at least two operating companies and a USD elimination company. The demo already includes **Delta Group (demo)**.
-3. Use the other company's contact as the partner on intercompany documents. On the **Consolidation** tab, enter the intercompany treatment and reference. The addon copies both values to any vendor bill that Odoo generates from the invoice.
+3. Use the other company's contact as the partner on intercompany documents. Verify the posting dates and post the vendor bill when it is ready. The wizard identifies the invoices and credit notes automatically.
 4. Open **Accounting → Group Consolidation → Monthly Consolidation**. Select the group and any date in the reporting month, then click **Close and show statements**. The wizard displays the results.
-5. Click **Open elimination entries** to view group adjustments through the selected month. The **Consolidation** tab on each journal entry links to its source entries.
+5. Click **Open elimination entries** to view group adjustments through the selected month. Open an elimination entry and use **Source entries** above the journal items to review its supporting documents.
 
 ## How elimination entries work
 
@@ -46,7 +46,9 @@ The close reads the operating companies' posted journal items through month end.
 
 The addon groups adjustments by month and account type and posts the difference in the elimination company's **Group eliminations** journal (`GCEL`), dated at month end. Running the close again with the same data reuses the existing entries. If source amounts change, the next close posts only the difference and preserves the audit trail. The affected period must be open for posting in Odoo.
 
-The profit and loss statement shows revenue and expenses for the month. The balance sheet shows cumulative balances through month end. Each company column uses that company's books, and the group column includes the elimination entries. Odoo's standard financial report is available through its own action. The demo intercompany invoices and credit notes use untaxed services.
+The wizard identifies invoices and credit notes by document type and the other operating company's commercial partner. It recognizes a payment from an entry that pairs a cash account with receivables or payables, and a loan from an entry that pairs cash with current or non-current asset or liability accounts. Each such entry needs a single intercompany counterparty, taken from the entry or its journal items. Intercompany invoices with posted tax lines are outside the supported scope.
+
+The profit and loss statement shows revenue and expenses for the month. The balance sheet shows cumulative balances through month end. Each company column uses that company's books, and the group column includes the elimination entries. Odoo's standard financial report is available through its own action.
 
 ## Verification
 
@@ -70,4 +72,4 @@ docker exec odoo20-web-1 /entrypoint.sh odoo -d mira -u account_group_consolidat
 
 The March group balance sheet balances at **641,000 USD** after eliminating the **200,000 USD** intercompany loan. In May, the two external sales total **54,000 USD**, and the close eliminates **32,000 USD** in intercompany revenue and **32,000 USD** in intercompany expenses. The tests also verify that rerunning the close with unchanged data reuses the existing entries, that changes to source documents generate an adjustment for the difference, and that Odoo creates the mirror vendor bill in draft.
 
-See the [design decisions](../DECISIONS.md) and [demo assumptions](../ASSUMPTIONS.md).
+See the [developer guide](../DEVELOPER_GUIDE.md) for the assignment, code map, and design decisions.

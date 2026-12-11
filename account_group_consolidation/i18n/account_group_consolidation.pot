@@ -58,11 +58,6 @@ msgid "Confirm"
 msgstr ""
 
 #. module: account_group_consolidation
-#: model_terms:ir.ui.view,arch_db:account_group_consolidation.view_move_form_consolidation
-msgid "Consolidation"
-msgstr ""
-
-#. module: account_group_consolidation
 #: model:ir.actions.act_window,name:account_group_consolidation.consolidation_group_action
 msgid "Consolidation Groups"
 msgstr ""
@@ -202,23 +197,6 @@ msgid "ID"
 msgstr ""
 
 #. module: account_group_consolidation
-#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_reference
-#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_reference
-msgid "Intercompany reference"
-msgstr ""
-
-#. module: account_group_consolidation
-#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_kind
-#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_kind
-msgid "Intercompany treatment"
-msgstr ""
-
-#. module: account_group_consolidation
-#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__document
-msgid "Invoice or credit note"
-msgstr ""
-
-#. module: account_group_consolidation
 #: model:ir.model,name:account_group_consolidation.model_account_move
 msgid "Journal Entry"
 msgstr ""
@@ -233,11 +211,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_group__write_date
 #: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__write_date
 msgid "Last Updated on"
-msgstr ""
-
-#. module: account_group_consolidation
-#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__loan
-msgid "Loan"
 msgstr ""
 
 #. module: account_group_consolidation
@@ -304,11 +277,6 @@ msgid "Pay now"
 msgstr ""
 
 #. module: account_group_consolidation
-#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__payment
-msgid "Payment in transit"
-msgstr ""
-
-#. module: account_group_consolidation
 #: model:ir.model.fields,help:account_group_consolidation.field_account_consolidation_wizard__month
 msgid "Pick any date in the reporting month."
 msgstr ""
@@ -347,12 +315,6 @@ msgstr ""
 #. module: account_group_consolidation
 #. odoo-python
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Select another operating company as the partner on %s."
-msgstr ""
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
 msgid "Select at least two operating companies."
 msgstr ""
 
@@ -360,12 +322,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
 msgid "Set a %s exchange rate on or before %s for %s."
-msgstr ""
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Set the intercompany treatment and reference on: %s"
 msgstr ""
 
 #. module: account_group_consolidation
@@ -377,7 +333,7 @@ msgstr ""
 #. module: account_group_consolidation
 #. odoo-python
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Tagged invoices with tax are outside the supported scope: %s."
+msgid "Intercompany invoices with tax are outside the supported scope: %s."
 msgstr ""
 
 #. module: account_group_consolidation
@@ -396,12 +352,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
 msgid "The elimination company must use USD."
-msgstr ""
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "The intercompany treatment does not match the entry type on %s."
 msgstr ""
 
 #. module: account_group_consolidation
@@ -425,25 +375,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
 msgid "Unsupported account type on intercompany document %s."
-msgstr ""
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Use cash and a receivable or payable on tagged payment %s."
-msgstr ""
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Use cash, a loan asset or a loan liability on %s."
-msgstr ""
-
-#. module: account_group_consolidation
-#: model:ir.model.fields,help:account_group_consolidation.field_account_bank_statement_line__consolidation_reference
-#: model:ir.model.fields,help:account_group_consolidation.field_account_move__consolidation_reference
-msgid ""
-"Use the same reference on both companies' documents for this operation."
 msgstr ""
 
 #. module: account_group_consolidation

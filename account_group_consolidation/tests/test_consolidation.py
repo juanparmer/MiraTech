@@ -118,9 +118,8 @@ class TestConsolidation(TransactionCase):
         self.assertEqual(march_move.state, "posted")
         self.assertEqual(march_move.company_id, self.group.elimination_company_id)
         self.assertEqual(sum(march_move.line_ids.mapped("balance")), 0)
-        march_ukraine = march_move.consolidation_source_move_ids.filtered(
-            lambda move: move.consolidation_reference == "UA-US-03"
-        )
+        march_ukraine = self.env.ref("account_group_consolidation.invoice_ua_us_03")
+        self.assertIn(march_ukraine, march_move.consolidation_source_move_ids)
         self.assertEqual(march_ukraine.company_id, self.ua)
         self.assertEqual(march_ukraine.amount_total, 50_000)
         self.assertEqual(march_ukraine.date, end)
@@ -144,7 +143,7 @@ class TestConsolidation(TransactionCase):
         self.assertEqual(sum(income.mapped("balance")), 42_000)
         self.assertEqual(sum(cost.mapped("balance")), -42_000)
         credit_notes = entries.consolidation_source_move_ids.filtered(
-            lambda move: move.consolidation_reference == "PL-US-02-CREDIT"
+            lambda move: move.move_type in ("out_refund", "in_refund")
         )
         self.assertEqual(len(credit_notes), 2)
         self.assertEqual(set(credit_notes.mapped("amount_total")), {4000})
@@ -159,20 +158,16 @@ class TestConsolidation(TransactionCase):
         self.assertEqual(group["income"], -112_000)
         self.assertEqual(group["asset_cash"], 300_000)
         self.assertEqual(group[TRANSIT], 0)
-        bills = self.group._source_lines(end).move_id.filtered(
-            lambda move: move.consolidation_reference == "UA-US-03"
-            and move.company_id == self.us
-        )
-        self.assertEqual(bills.invoice_date, date(2026, 3, 31))
-        self.assertEqual(bills.date, date(2026, 4, 2))
-        self.assertEqual(bills.amount_total, 50_000)
+        bill = self.env.ref("account_group_consolidation.bill_us_ua_03")
+        self.assertIn(bill, self.group._source_lines(end).move_id)
+        self.assertEqual(bill.invoice_date, date(2026, 3, 31))
+        self.assertEqual(bill.date, date(2026, 4, 2))
+        self.assertEqual(bill.amount_total, 50_000)
 
     def test_changed_source_posts_a_delta(self):
         start, end = date(2026, 3, 1), date(2026, 3, 31)
         self.group._post_eliminations(end)
-        ua_invoice = self.group._source_lines(end).move_id.filtered(
-            lambda move: move.consolidation_reference == "UA-US-03"
-        )
+        ua_invoice = self.env.ref("account_group_consolidation.invoice_ua_us_03")
         previous = self.group._elimination_entries(end)
         ua_invoice.button_draft()
         after = self.group._post_eliminations(end)
@@ -211,7 +206,6 @@ class TestConsolidation(TransactionCase):
                 self.assertEqual(move.date, date(2026, 3, 31))
                 self.assertEqual(move.company_id, company)
                 self.assertEqual(move.currency_id, company.currency_id)
-                self.assertFalse(move.consolidation_kind)
                 expense = self.env.ref(f"account.{company.id}_{expense_key}")
                 payable = self.env.ref(f"account.{company.id}_{payable_key}")
                 self.assertEqual(
@@ -238,7 +232,6 @@ class TestConsolidation(TransactionCase):
             self.assertEqual(invoice.currency_id.name, "PLN")
             self.assertEqual(invoice.state, "posted")
             self.assertEqual(invoice.amount_total, amount)
-            self.assertFalse(invoice.consolidation_kind)
             invoices |= invoice
         self.assertEqual(len(invoices.partner_id), 3)
         self.assertEqual(sum(invoices.mapped("amount_total")), 20_000)
@@ -286,10 +279,6 @@ class TestConsolidation(TransactionCase):
                 )
                 self.assertEqual(mirror.currency_id.name, "USD")
                 self.assertEqual(mirror.amount_total, cost)
-                self.assertEqual(mirror.consolidation_kind, "document")
-                self.assertEqual(
-                    mirror.consolidation_reference, source.consolidation_reference
-                )
 
         start, end = date(2026, 5, 1), date(2026, 5, 31)
         self.group._post_eliminations(end)
@@ -307,8 +296,6 @@ class TestConsolidation(TransactionCase):
             {
                 "date": day,
                 "invoice_date": day,
-                "consolidation_kind": "document",
-                "consolidation_reference": "DRAFT-MIRROR-TEST",
             }
         )
         mirrors = self.group.env["account.move"]
@@ -319,4 +306,12 @@ class TestConsolidation(TransactionCase):
         self.assertEqual(len(mirror), 1)
         self.assertEqual(mirror.state, "draft")
         self.assertEqual(mirror.company_id, self.us)
-        self.assertEqual(mirror.consolidation_reference, "DRAFT-MIRROR-TEST")
+        end = date(2026, 5, 31)
+        self.group._post_eliminations(end)
+        entries = self.group._elimination_entries(end)
+        self.assertIn(source, entries.consolidation_source_move_ids)
+        self.assertNotIn(mirror, entries.consolidation_source_move_ids)
+
+        mirror.with_company(self.us).action_post()
+        entries = self.group._post_eliminations(end)
+        self.assertIn(mirror, entries.consolidation_source_move_ids)

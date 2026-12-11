@@ -61,11 +61,6 @@ msgid "Confirm"
 msgstr "Potwierdź"
 
 #. module: account_group_consolidation
-#: model_terms:ir.ui.view,arch_db:account_group_consolidation.view_move_form_consolidation
-msgid "Consolidation"
-msgstr "Konsolidacja"
-
-#. module: account_group_consolidation
 #: model:ir.actions.act_window,name:account_group_consolidation.consolidation_group_action
 msgid "Consolidation Groups"
 msgstr "Grupy konsolidacyjne"
@@ -205,23 +200,6 @@ msgid "ID"
 msgstr "Identyfikator"
 
 #. module: account_group_consolidation
-#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_reference
-#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_reference
-msgid "Intercompany reference"
-msgstr "Numer referencyjny transakcji wewnątrzgrupowej"
-
-#. module: account_group_consolidation
-#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_kind
-#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_kind
-msgid "Intercompany treatment"
-msgstr "Sposób rozliczenia transakcji wewnątrzgrupowej"
-
-#. module: account_group_consolidation
-#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__document
-msgid "Invoice or credit note"
-msgstr "Faktura lub nota kredytowa"
-
-#. module: account_group_consolidation
 #: model:ir.model,name:account_group_consolidation.model_account_move
 msgid "Journal Entry"
 msgstr "Zapis księgowy"
@@ -237,11 +215,6 @@ msgstr "Ostatnio zaktualizowane przez"
 #: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__write_date
 msgid "Last Updated on"
 msgstr "Data ostatniej aktualizacji"
-
-#. module: account_group_consolidation
-#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__loan
-msgid "Loan"
-msgstr "Pożyczka"
 
 #. module: account_group_consolidation
 #: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__month
@@ -307,11 +280,6 @@ msgid "Pay now"
 msgstr "Zapłać teraz"
 
 #. module: account_group_consolidation
-#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__payment
-msgid "Payment in transit"
-msgstr "Płatność w drodze"
-
-#. module: account_group_consolidation
 #: model:ir.model.fields,help:account_group_consolidation.field_account_consolidation_wizard__month
 msgid "Pick any date in the reporting month."
 msgstr "Wybierz dowolną datę w miesiącu sprawozdawczym."
@@ -350,12 +318,6 @@ msgstr "Zobowiązania z tytułu wynagrodzeń"
 #. module: account_group_consolidation
 #. odoo-python
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Select another operating company as the partner on %s."
-msgstr "Wybierz inną spółkę operacyjną jako kontrahenta w dokumencie %s."
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
 msgid "Select at least two operating companies."
 msgstr "Wybierz co najmniej dwie spółki operacyjne."
 
@@ -366,12 +328,6 @@ msgid "Set a %s exchange rate on or before %s for %s."
 msgstr "Ustaw kurs waluty %s obowiązujący dnia %s lub wcześniej dla spółki %s."
 
 #. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Set the intercompany treatment and reference on: %s"
-msgstr "Uzupełnij sposób rozliczenia i numer referencyjny transakcji wewnątrzgrupowej w dokumentach: %s"
-
-#. module: account_group_consolidation
 #: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_source_move_ids
 #: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_source_move_ids
 msgid "Source entries"
@@ -380,8 +336,8 @@ msgstr "Zapisy źródłowe"
 #. module: account_group_consolidation
 #. odoo-python
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Tagged invoices with tax are outside the supported scope: %s."
-msgstr "Konsolidacja nie obsługuje oznaczonych faktur z podatkiem: %s."
+msgid "Intercompany invoices with tax are outside the supported scope: %s."
+msgstr "Faktury wewnątrzgrupowe z podatkiem nie są obsługiwane: %s."
 
 #. module: account_group_consolidation
 #. odoo-python
@@ -400,12 +356,6 @@ msgstr "Spółka eliminacyjna musi być odrębna od spółek operacyjnych."
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
 msgid "The elimination company must use USD."
 msgstr "Walutą spółki eliminacyjnej musi być USD."
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "The intercompany treatment does not match the entry type on %s."
-msgstr "Sposób rozliczenia transakcji wewnątrzgrupowej nie odpowiada typowi zapisu %s."
 
 #. module: account_group_consolidation
 #. odoo-python
@@ -429,25 +379,6 @@ msgstr "Spółka eliminacyjna w USD"
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
 msgid "Unsupported account type on intercompany document %s."
 msgstr "Nieobsługiwany typ konta w dokumencie wewnątrzgrupowym %s."
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Use cash and a receivable or payable on tagged payment %s."
-msgstr "W oznaczonej płatności %s użyj konta środków pieniężnych oraz konta należności lub zobowiązań."
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Use cash, a loan asset or a loan liability on %s."
-msgstr "W zapisie %s użyj konta środków pieniężnych, należności z tytułu pożyczki lub zobowiązań z tytułu pożyczki."
-
-#. module: account_group_consolidation
-#: model:ir.model.fields,help:account_group_consolidation.field_account_bank_statement_line__consolidation_reference
-#: model:ir.model.fields,help:account_group_consolidation.field_account_move__consolidation_reference
-msgid ""
-"Use the same reference on both companies' documents for this operation."
-msgstr "Użyj tego samego numeru referencyjnego w dokumentach obu spółek dotyczących tej operacji."
 
 #. module: account_group_consolidation
 #. odoo-python

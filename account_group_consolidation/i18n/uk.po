@@ -61,11 +61,6 @@ msgid "Confirm"
 msgstr "Підтвердити"
 
 #. module: account_group_consolidation
-#: model_terms:ir.ui.view,arch_db:account_group_consolidation.view_move_form_consolidation
-msgid "Consolidation"
-msgstr "Консолідація"
-
-#. module: account_group_consolidation
 #: model:ir.actions.act_window,name:account_group_consolidation.consolidation_group_action
 msgid "Consolidation Groups"
 msgstr "Групи консолідації"
@@ -205,23 +200,6 @@ msgid "ID"
 msgstr "Ідентифікатор"
 
 #. module: account_group_consolidation
-#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_reference
-#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_reference
-msgid "Intercompany reference"
-msgstr "Номер внутрішньогрупової операції"
-
-#. module: account_group_consolidation
-#: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_kind
-#: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_kind
-msgid "Intercompany treatment"
-msgstr "Облік внутрішньогрупової операції"
-
-#. module: account_group_consolidation
-#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__document
-msgid "Invoice or credit note"
-msgstr "Рахунок або кредит-нота"
-
-#. module: account_group_consolidation
 #: model:ir.model,name:account_group_consolidation.model_account_move
 msgid "Journal Entry"
 msgstr "Бухгалтерське проведення"
@@ -237,11 +215,6 @@ msgstr "Останнє оновлення виконав"
 #: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__write_date
 msgid "Last Updated on"
 msgstr "Дата останнього оновлення"
-
-#. module: account_group_consolidation
-#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__loan
-msgid "Loan"
-msgstr "Позика"
 
 #. module: account_group_consolidation
 #: model:ir.model.fields,field_description:account_group_consolidation.field_account_consolidation_wizard__month
@@ -307,11 +280,6 @@ msgid "Pay now"
 msgstr "Сплатити зараз"
 
 #. module: account_group_consolidation
-#: model:ir.model.fields.selection,name:account_group_consolidation.selection__account_move__consolidation_kind__payment
-msgid "Payment in transit"
-msgstr "Платіж у дорозі"
-
-#. module: account_group_consolidation
 #: model:ir.model.fields,help:account_group_consolidation.field_account_consolidation_wizard__month
 msgid "Pick any date in the reporting month."
 msgstr "Виберіть будь-яку дату звітного місяця."
@@ -350,12 +318,6 @@ msgstr "Заборгованість з оплати праці"
 #. module: account_group_consolidation
 #. odoo-python
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Select another operating company as the partner on %s."
-msgstr "Виберіть іншу операційну компанію як контрагента в документі %s."
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
 msgid "Select at least two operating companies."
 msgstr "Виберіть щонайменше дві операційні компанії."
 
@@ -366,12 +328,6 @@ msgid "Set a %s exchange rate on or before %s for %s."
 msgstr "Установіть курс валюти %s на %s або на більш ранню дату для компанії %s."
 
 #. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Set the intercompany treatment and reference on: %s"
-msgstr "Укажіть спосіб обліку та номер внутрішньогрупової операції в документах: %s"
-
-#. module: account_group_consolidation
 #: model:ir.model.fields,field_description:account_group_consolidation.field_account_bank_statement_line__consolidation_source_move_ids
 #: model:ir.model.fields,field_description:account_group_consolidation.field_account_move__consolidation_source_move_ids
 msgid "Source entries"
@@ -380,8 +336,8 @@ msgstr "Вихідні проведення"
 #. module: account_group_consolidation
 #. odoo-python
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Tagged invoices with tax are outside the supported scope: %s."
-msgstr "Консолідація не підтримує позначені рахунки з податком: %s."
+msgid "Intercompany invoices with tax are outside the supported scope: %s."
+msgstr "Внутрішньогрупові рахунки з податком не підтримуються: %s."
 
 #. module: account_group_consolidation
 #. odoo-python
@@ -400,12 +356,6 @@ msgstr "Компанія для елімінування має бути окр�
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
 msgid "The elimination company must use USD."
 msgstr "Валютою компанії для елімінування має бути долар США."
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "The intercompany treatment does not match the entry type on %s."
-msgstr "Спосіб обліку внутрішньогрупової операції не відповідає типу проведення %s."
 
 #. module: account_group_consolidation
 #. odoo-python
@@ -429,25 +379,6 @@ msgstr "Компанія для елімінування в USD"
 #: code:addons/account_group_consolidation/models/consolidation_group.py:0
 msgid "Unsupported account type on intercompany document %s."
 msgstr "Непідтримуваний тип рахунку у внутрішньогруповому документі %s."
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Use cash and a receivable or payable on tagged payment %s."
-msgstr "У позначеному платежі %s використовуйте рахунок грошових коштів і рахунок дебіторської або кредиторської заборгованості."
-
-#. module: account_group_consolidation
-#. odoo-python
-#: code:addons/account_group_consolidation/models/consolidation_group.py:0
-msgid "Use cash, a loan asset or a loan liability on %s."
-msgstr "У проведенні %s використовуйте рахунок грошових коштів, активу за позикою або зобов’язання за позикою."
-
-#. module: account_group_consolidation
-#: model:ir.model.fields,help:account_group_consolidation.field_account_bank_statement_line__consolidation_reference
-#: model:ir.model.fields,help:account_group_consolidation.field_account_move__consolidation_reference
-msgid ""
-"Use the same reference on both companies' documents for this operation."
-msgstr "Використовуйте той самий номер операції в документах обох компаній."
 
 #. module: account_group_consolidation
 #. odoo-python
